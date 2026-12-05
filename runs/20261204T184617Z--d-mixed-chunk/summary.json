@@ -1,0 +1,235 @@
+{
+  "run_id": "20261204T184617Z--d-mixed-chunk",
+  "model": "RadixArk/Qwen4-35B-A3B-NVFP4",
+  "served_model_name": "qwen4-35b-a3b-tuneD",
+  "recipe_name": "D-mixed-chunk.yml",
+  "smoke": false,
+  "dry_run": false,
+  "phases": {
+    "performance": {
+      "status": "failed",
+      "started_at": "2026-12-04T18:46:22+00:00",
+      "error": "BenchmarkFailed: Benchmark incomplete; schedule did not complete; cells: d65536c2:fail, d65536c4:fail, d259840c1:fail, d259840c2:fail, d259840c4:fail",
+      "duration_s": 394.8,
+      "ended_at": "2026-12-04T18:52:57+00:00"
+    },
+    "tools": {
+      "status": "crashed",
+      "started_at": "2026-12-04T18:52:57+00:00",
+      "error": "SystemExit: 143",
+      "duration_s": 43.8,
+      "ended_at": "2026-12-04T18:53:40+00:00"
+    }
+  },
+  "container_image": null,
+  "sparkrun_version": "0.4.1",
+  "harness_commit": "291f18a9b507218342077c38169c1d68de70466c-dirty",
+  "server_reuse": {
+    "launches": 0,
+    "skip_run_calls": 0,
+    "skip_run_ok": 0
+  },
+  "resources": {
+    "config": {
+      "runtime": "sglang",
+      "container": "lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf",
+      "gpu_memory_utilization": 0.75,
+      "context_length": 262144,
+      "tensor_parallel": 1,
+      "speculative_algorithm": "DFLASH",
+      "--mem-fraction-static": 0.75,
+      "--max-running-requests": "8",
+      "--chunked-prefill-size": "16384",
+      "--context-length": 262144,
+      "--cuda-graph-max-bs-decode": "4"
+    },
+    "server": {
+      "preemptions": 0,
+      "retractions": 0
+    },
+    "memory": {
+      "mem_total_gib": 121.7,
+      "samples": 48,
+      "baseline_used_gib": 3.3,
+      "loaded_used_gib": 104.6,
+      "model_footprint_gib": 101.3,
+      "peak_used_gib": 105.1,
+      "min_available_gib": 16.6,
+      "phases": {
+        "baseline": {
+          "peak_used_gib": 3.3,
+          "min_available_gib": 118.4,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 4.33,
+          "temp_max_c": 38.0,
+          "samples": 3
+        },
+        "preflight": {
+          "peak_used_gib": 3.3,
+          "min_available_gib": 118.4,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 4.26,
+          "temp_max_c": 38.0,
+          "samples": 1
+        },
+        "performance": {
+          "peak_used_gib": 105.1,
+          "min_available_gib": 16.6,
+          "container_peak_gib": 58.7,
+          "gpu_util_mean_pct": 55.7,
+          "power_max_w": 66.19,
+          "temp_max_c": 75.0,
+          "samples": 39
+        },
+        "tools": {
+          "peak_used_gib": 7.1,
+          "min_available_gib": 114.6,
+          "container_peak_gib": 4.6,
+          "gpu_util_mean_pct": 48.0,
+          "power_max_w": 20.14,
+          "temp_max_c": 60.0,
+          "samples": 4
+        },
+        "after-stop": {
+          "peak_used_gib": 3.5,
+          "min_available_gib": 118.2,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 12.89,
+          "temp_max_c": 54.0,
+          "samples": 1
+        }
+      }
+    }
+  },
+  "perf_grid": [
+    {
+      "depth": 65536,
+      "concurrency": 1,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 3528.7774475818374,
+      "pp_req_tok_s": 3528.7774475818374,
+      "tg_tok_s": 69.70373023481174,
+      "tg_req_tok_s": 69.70373023481174,
+      "ttfr_ms": 584.4763610512018,
+      "e2e_ttft_ms": 584.5687296241522
+    },
+    {
+      "depth": 65536,
+      "concurrency": 2,
+      "status": "fail",
+      "ok": false,
+      "ctx_only": false
+    },
+    {
+      "depth": 65536,
+      "concurrency": 4,
+      "status": "fail",
+      "ok": false,
+      "ctx_only": false
+    },
+    {
+      "depth": 259840,
+      "concurrency": 1,
+      "status": "fail",
+      "ok": false,
+      "ctx_only": false
+    },
+    {
+      "depth": 259840,
+      "concurrency": 2,
+      "status": "fail",
+      "ok": false,
+      "ctx_only": false
+    },
+    {
+      "depth": 259840,
+      "concurrency": 4,
+      "status": "fail",
+      "ok": false,
+      "ctx_only": false
+    }
+  ],
+  "perf_overview": {
+    "columns": [
+      "c1",
+      "c2",
+      "c4"
+    ],
+    "rows": [
+      {
+        "metric": "Aggregate decode tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "69.7",
+          "c2": "FAIL",
+          "c4": "FAIL"
+        }
+      },
+      {
+        "metric": "Aggregate decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "FAIL",
+          "c2": "FAIL",
+          "c4": "FAIL"
+        }
+      },
+      {
+        "metric": "Per-request decode tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "69.7",
+          "c2": "FAIL",
+          "c4": "FAIL"
+        }
+      },
+      {
+        "metric": "Per-request decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "FAIL",
+          "c2": "FAIL",
+          "c4": "FAIL"
+        }
+      },
+      {
+        "metric": "Prefill tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "3529",
+          "c2": "FAIL",
+          "c4": "FAIL"
+        }
+      },
+      {
+        "metric": "Prefill tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "FAIL",
+          "c2": "FAIL",
+          "c4": "FAIL"
+        }
+      }
+    ]
+  },
+  "tools": {
+    "final_score": null,
+    "rating": null,
+    "deployability": null,
+    "responsiveness": null,
+    "points": null,
+    "max_points": null,
+    "scenarios": 0,
+    "version": null,
+    "pass": 0,
+    "partial": 0,
+    "fail": 0,
+    "trials": null,
+    "trial_statistics": null
+  }
+}

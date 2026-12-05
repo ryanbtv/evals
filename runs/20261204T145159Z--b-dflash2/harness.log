@@ -1,0 +1,93 @@
+[2026-12-04T14:51:59+00:00] [setup] run 20261204T145159Z--b-dflash2 recipe=~/evals/recipes/qwen4-tuning/B-dflash2.yml smoke=False dry_run=False
+[2026-12-04T14:51:59+00:00] [preflight] stopped sparkrun-proxy.service at 2026-12-04T14:51:59+00:00: ok (inactive=True)
+[2026-12-04T14:51:59+00:00] [preflight] nothing to stop
+[2026-12-04T14:52:04+00:00] [preflight] resource sampler started (10.0s) -> resources.jsonl
+[2026-12-04T14:52:04+00:00] [performance] benchmark llama-benchy skip_run=False args={"pp": [2048], "tg": [128], "depth": [65536, 259840], "concurrency": [1, 2, 4], "runs": 3, "prefix_caching": true}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-04T14:52:05+00:00] [performance] banner: ============================================================
+[2026-12-04T14:52:05+00:00] [performance] banner: sparkrun v0.4.1 — benchmark
+[2026-12-04T14:52:05+00:00] [performance] banner: ============================================================
+[2026-12-04T14:52:05+00:00] [performance] banner: Recipe:                ~/evals/recipes/qwen4-tuning/B-dflash2.yml
+[2026-12-04T14:52:05+00:00] [performance] banner: Model:                 RadixArk/Qwen4-35B-A3B-NVFP4
+[2026-12-04T14:52:05+00:00] [performance] banner: Served as:             qwen4-35b-a3b-tuneB
+[2026-12-04T14:52:05+00:00] [performance] banner: Runtime:               sglang
+[2026-12-04T14:52:05+00:00] [performance] banner: Declared image:        lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T14:52:05+00:00] [performance] banner: Benchmark Framework:   llama-benchy
+[2026-12-04T14:52:05+00:00] [performance] banner: Hosts:                 localhost
+[2026-12-04T14:52:05+00:00] [performance] banner: Mode:                  solo
+[2026-12-04T14:52:05+00:00] [performance] banner: 
+[2026-12-04T14:52:05+00:00] [performance] banner: Benchmark args:
+[2026-12-04T14:52:05+00:00] [performance] banner:   pp:                                 [2048]
+[2026-12-04T14:52:05+00:00] [performance] banner:   depth:                              [65536, 259840]
+[2026-12-04T14:52:05+00:00] [performance] banner:   prefix_caching:                     True
+[2026-12-04T14:52:05+00:00] [performance] banner:   tg:                                 [128]
+[2026-12-04T14:52:05+00:00] [performance] banner:   concurrency:                        [1, 2, 4]
+[2026-12-04T14:52:05+00:00] [performance] banner:   runs:                               3
+[2026-12-04T14:52:05+00:00] [performance] banner:   served_model_name:                  qwen4-35b-a3b-tuneB
+[2026-12-04T14:52:05+00:00] [performance] banner:   extra_body:                         return_token_ids=false
+[2026-12-04T14:52:05+00:00] [performance] banner: ============================================================
+[2026-12-04T14:52:05+00:00] [performance] banner: 
+[2026-12-04T14:52:05+00:00] [performance] info: Benchmark ID:          bench_97918c9b1b26
+[2026-12-04T14:52:05+00:00] [performance] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_97918c9b1b26
+[2026-12-04T14:52:05+00:00] [performance] info: 
+[2026-12-04T14:52:07+00:00] [performance] info: Pinned llama-benchy version: 0.4.0
+[2026-12-04T14:52:19+00:00] [performance] info: 
+[2026-12-04T14:52:19+00:00] [performance] info: Pinned image SHA: sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T14:55:59+00:00] [performance] info: 
+[2026-12-04T14:55:59+00:00] [performance] schedule_started: B-dflash2
+[2026-12-04T14:55:59+00:00] [performance] task 0 start: d=65536 c=1
+[2026-12-04T14:58:19+00:00] [performance] task 0 end: success=True 140.23476707702503s
+[2026-12-04T14:58:19+00:00] [performance] task 1 start: d=65536 c=2
+[2026-12-04T15:01:02+00:00] [performance] task 1 end: success=True 162.65247712796554s
+[2026-12-04T15:01:02+00:00] [performance] task 2 start: d=65536 c=4
+[2026-12-04T15:06:01+00:00] [performance] task 2 end: success=True 299.3347885487601s
+[2026-12-04T15:06:01+00:00] [performance] task 3 start: d=259840 c=1
+[2026-12-04T15:11:41+00:00] [performance] task 3 end: success=True 340.239866965916s
+[2026-12-04T15:11:41+00:00] [performance] task 4 start: d=259840 c=2
+[2026-12-04T15:21:31+00:00] [performance] task 4 end: success=True 589.293387060985s
+[2026-12-04T15:21:31+00:00] [performance] task 5 start: d=259840 c=4
+[2026-12-04T15:49:43+00:00] [performance] task 5 end: success=True 1692.5986827597953s
+[2026-12-04T15:49:43+00:00] [performance] schedule_finished: 
+[2026-12-04T15:49:43+00:00] [performance] info: Results saved to: ~/evals/raw-runs/20261204T145159Z--b-dflash2/perf.yaml
+[2026-12-04T15:49:43+00:00] [performance] info: JSON output: ~/evals/raw-runs/20261204T145159Z--b-dflash2/perf.json
+[2026-12-04T15:49:43+00:00] [performance] info: CSV output: ~/evals/raw-runs/20261204T145159Z--b-dflash2/perf.csv
+[2026-12-04T15:49:44+00:00] [performance] phase performance: ok in 3460.8s 
+[2026-12-04T15:49:44+00:00] [tools] benchmark tool-eval-bench skip_run=True args={"ref": "v2.8.0", "trials": 3, "hardmode": true, "temperature": 0.0}
+[2026-12-04T15:49:45+00:00] [tools] banner: ============================================================
+[2026-12-04T15:49:45+00:00] [tools] banner: sparkrun v0.4.1 — benchmark
+[2026-12-04T15:49:45+00:00] [tools] banner: ============================================================
+[2026-12-04T15:49:45+00:00] [tools] banner: Recipe:                ~/evals/recipes/qwen4-tuning/B-dflash2.yml
+[2026-12-04T15:49:45+00:00] [tools] banner: Model:                 RadixArk/Qwen4-35B-A3B-NVFP4
+[2026-12-04T15:49:45+00:00] [tools] banner: Served as:             qwen4-35b-a3b-tuneB
+[2026-12-04T15:49:45+00:00] [tools] banner: Runtime:               sglang
+[2026-12-04T15:49:45+00:00] [tools] banner: Declared image:        lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T15:49:45+00:00] [tools] banner: Benchmark Framework:   tool-eval-bench
+[2026-12-04T15:49:45+00:00] [tools] banner: Hosts:                 localhost
+[2026-12-04T15:49:45+00:00] [tools] banner: Mode:                  solo
+[2026-12-04T15:49:45+00:00] [tools] banner: 
+[2026-12-04T15:49:45+00:00] [tools] banner: Benchmark args:
+[2026-12-04T15:49:45+00:00] [tools] banner:   ref:                                v2.8.0
+[2026-12-04T15:49:45+00:00] [tools] banner:   parallel:                           1
+[2026-12-04T15:49:45+00:00] [tools] banner:   timeout:                            120
+[2026-12-04T15:49:45+00:00] [tools] banner:   max_turns:                          8
+[2026-12-04T15:49:45+00:00] [tools] banner:   temperature:                        0.0
+[2026-12-04T15:49:45+00:00] [tools] banner:   trials:                             3
+[2026-12-04T15:49:45+00:00] [tools] banner:   hardmode:                           True
+[2026-12-04T15:49:45+00:00] [tools] banner: ============================================================
+[2026-12-04T15:49:45+00:00] [tools] banner: 
+[2026-12-04T15:49:45+00:00] [tools] info: Benchmark ID:          bench_6716656f22e7
+[2026-12-04T15:49:45+00:00] [tools] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_6716656f22e7
+[2026-12-04T15:49:45+00:00] [tools] info: 
+[2026-12-04T15:49:45+00:00] [tools] info: 
+[2026-12-04T15:49:45+00:00] [tools] schedule_started: B-dflash2
+[2026-12-04T15:49:45+00:00] [tools] task 0 start: tool evaluation suite
+[2026-12-04T16:23:05+00:00] [tools] task 0 end: success=True 2000.8844541008584s
+[2026-12-04T16:23:05+00:00] [tools] schedule_finished: 
+[2026-12-04T16:23:06+00:00] [tools] info: Results saved to: ~/evals/raw-runs/20261204T145159Z--b-dflash2/tools.yaml
+[2026-12-04T16:23:06+00:00] [tools] info: JSON output: ~/evals/raw-runs/20261204T145159Z--b-dflash2/tools.json
+[2026-12-04T16:23:06+00:00] [tools] info: CSV output: ~/evals/raw-runs/20261204T145159Z--b-dflash2/tools.csv
+[2026-12-04T16:23:07+00:00] [tools] phase tools: ok in 2002.6s 
+[2026-12-04T16:23:07+00:00] [tools] saved server logs of sparkrun_7229c65d45d461cf_262a6525b847_solo
+[2026-12-04T16:23:07+00:00] [teardown] stopping inference via sparkrun.api.stop({'workload_id': 'sparkrun_7229c65d45d461cf_262a6525b847'})
+[2026-12-04T16:23:11+00:00] [teardown] stop result: StopResult(workload_id='sparkrun_7229c65d45d461cf_262a6525b847', hosts_targeted=('localhost',), containers_removed=1, errors=(), hosts_failed=(), dry_run=False)
+[2026-12-04T16:23:11+00:00] [teardown] started sparkrun-proxy.service at 2026-12-04T16:23:11+00:00: ok (active=True)

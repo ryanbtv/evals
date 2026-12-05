@@ -8,6 +8,12 @@ Memory columns are unified-memory GiB: footprint = used after load minus baselin
 
 | Run | Model | Short depth | tg/req c1 | tg/req c4 | pp c1 | Long depth | tg/req c1 | tg/req c4 | pp c1 | Tools score | Model footprint GiB | Peak used GiB | Min available GiB |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [20261204T185438Z--e-dflash-block6](runs/20261204T185438Z--e-dflash-block6/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 67.3 | 35.7 | 1253 | 259840 | 65.5 | 11.6 | 957 | 89 | 98.6 | 105.5 | 16.2 |
+| [20261204T184617Z--d-mixed-chunk](runs/20261204T184617Z--d-mixed-chunk/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 69.7 | FAIL | 3529 | 259840 | FAIL | FAIL | FAIL | n/a | 101.3 | 105.1 | 16.6 |
+| [20261204T164606Z--c-dflash2-chunk16k](runs/20261204T164606Z--c-dflash2-chunk16k/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 67.7 | 20.2 | 3546 | 259840 | 62.5 | 18.6 | 1829 | 87 | 98.3 | 105.3 | 16.4 |
+| [20261204T145159Z--b-dflash2](runs/20261204T145159Z--b-dflash2/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 67.2 | 19.5 | 1264 | 259840 | 58.0 | 15.1 | 933 | 89 | 96.1 | 101.4 | 20.3 |
+| [20261204T131021Z--a-fp8kv-spec2](runs/20261204T131021Z--a-fp8kv-spec2/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 49.5 | 20.5 | 2327 | 259840 | 41.8 | 12.4 | 31 | 88 | 94.2 | 99.7 | 22.0 |
+| [20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4](runs/20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 43.8 | 23.3 | 3551 | 259840 | 44.7 | 18.2 | 1724 | 87 | 94.2 | 100.2 | 21.5 |
 | [20261031T100855Z--qwen38-flash-next-int4-fast-upstream](runs/20261031T100855Z--qwen38-flash-next-int4-fast-upstream/summary.md) | azampatti/Qwen3.8-Flash-Next-125B-A5B-INT4-AutoRound | 65536 | 53.4 | 31.5 | 915 | 259840 | 60.0 | 17.3 | 635 | 90 | 105.7 | 110.6 | 11.1 |
 | [20261031T023355Z--qwen38-flash-next-tensorfold-flash3](runs/20261031T023355Z--qwen38-flash-next-tensorfold-flash3/summary.md) ‡ | turboderp/Qwen3.8-Flash-Next-exl3 | 65536 | 51.9 | 21.6 | 39925 | 259840 | 46.8 | n/a | 5861 | n/a | 72.9 | 115.6 | 6.1 |
 | [20261029T232042Z--qwen3.8-flash-next-fp4-local](runs/20261029T232042Z--qwen3.8-flash-next-fp4-local/summary.md) | nvidia/Qwen3.8-Flash-Next-FP4-Local | 65536 | 31.7 | 16.7 | 1374 | 259840 | 37.8 | 15.5 | 864 | 90 | 99.7 | 104.3 | 17.4 |

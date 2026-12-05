@@ -1,0 +1,49 @@
+recipe_version: "2"
+model: RadixArk/Qwen4-35B-A3B-NVFP4
+runtime: sglang
+container: lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf  # qwen4-arm64, 2026-12-04
+
+max_nodes: 1
+
+metadata:
+  model_dtype: nvfp4
+  description: Qwen4-35B-A3B NVFP4 (RadixArk, rev 7d83fac3) + DFlash2 draft (block 8, block verification), fp8 KV - SGLang on DGX Spark. Flags from the RadixArk model card, adapted to TP1.
+
+defaults:
+  port: 8000
+  host: 0.0.0.0
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.75
+  context_length: 262144
+  served_model_name: qwen4-35b-a3b-tuneE
+  linear_attn_backend: flashinfer
+  speculative_algorithm: DFLASH
+
+env:
+  HF_HUB_OFFLINE: "1"
+
+command: |
+  python3 -m sglang.launch_server \
+    --trust-remote-code \
+    --model-path {model} \
+    --tp-size {tensor_parallel} \
+    --served-model-name {served_model_name} \
+    --mem-fraction-static {gpu_memory_utilization} \
+    --kv-cache-dtype fp8_e4m3 \
+    --max-running-requests 8 \
+    --context-length {context_length} \
+    --qsa-indexer-dtype fp8_e4m3 \
+    --linear-attn-prefill-backend {linear_attn_backend} \
+    --linear-attn-decode-backend {linear_attn_backend} \
+    --mamba-ssm-dtype bfloat16 \
+    --chunked-prefill-size 16384 \
+    --cuda-graph-max-bs-decode 4 \
+    --speculative-algorithm {speculative_algorithm} \
+    --speculative-draft-model-path RadixArk/Qwen4-35B-A3B-Dflash2 \
+    --speculative-dflash-block-size 6 \
+    --speculative-draft-kv-cache-dtype bf16 \
+    --speculative-use-block-verification \
+    --reasoning-parser qwen4 \
+    --tool-call-parser qwen4 \
+    --host {host} \
+    --port {port}
