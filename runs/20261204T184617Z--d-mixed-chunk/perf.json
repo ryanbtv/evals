@@ -1,0 +1,223 @@
+{
+  "model": "RadixArk/Qwen4-35B-A3B-NVFP4",
+  "max_concurrency": 2,
+  "benchmarks": [
+    {
+      "concurrency": 1,
+      "context_size": 65536,
+      "prompt_size": 2048,
+      "response_size": 128,
+      "is_context_prefill_phase": true,
+      "pp_throughput": {
+        "mean": 4181.2754781176145,
+        "std": 4.371584528327092,
+        "values": [
+          4183.504727635773,
+          4185.154745815507,
+          4175.166960901563
+        ]
+      },
+      "pp_req_throughput": {
+        "mean": 4181.2754781176145,
+        "std": 4.371584528327092,
+        "values": [
+          4183.504727635773,
+          4185.154745815507,
+          4175.166960901563
+        ]
+      },
+      "tg_throughput": {
+        "mean": 58.16476653722027,
+        "std": 3.53385359311615,
+        "values": [
+          58.475899237130925,
+          53.689526685869886,
+          62.328873688659996
+        ]
+      },
+      "tg_req_throughput": {
+        "mean": 58.16476653722027,
+        "std": 3.53385359311615,
+        "values": [
+          58.475899237130925,
+          53.689526685869886,
+          62.328873688659996
+        ]
+      },
+      "peak_throughput": {
+        "mean": 58.666666666666664,
+        "std": 3.6817870057290873,
+        "values": [
+          59.0,
+          54.0,
+          63.0
+        ]
+      },
+      "peak_req_throughput": {
+        "mean": 58.666666666666664,
+        "std": 3.6817870057290873,
+        "values": [
+          59.0,
+          54.0,
+          63.0
+        ]
+      },
+      "ttfr": {
+        "mean": 14243.18999533231,
+        "std": 15.157347761052268,
+        "values": [
+          14230.431726202369,
+          14264.486827887595,
+          14234.651431906968
+        ]
+      },
+      "est_ppt": {
+        "mean": 14239.346709878495,
+        "std": 15.157347761052266,
+        "values": [
+          14226.588440748552,
+          14260.643542433778,
+          14230.808146453151
+        ]
+      },
+      "e2e_ttft": {
+        "mean": 14243.283670706054,
+        "std": 15.143771045796488,
+        "values": [
+          14230.537231080234,
+          14264.56148410216,
+          14234.752296935767
+        ]
+      },
+      "throughput_over_time": null,
+      "requests_throughput_over_time": null
+    },
+    {
+      "concurrency": 1,
+      "context_size": 65536,
+      "prompt_size": 2048,
+      "response_size": 128,
+      "is_context_prefill_phase": false,
+      "pp_throughput": {
+        "mean": 3528.7774475818374,
+        "std": 74.9473471544906,
+        "values": [
+          3529.904330898617,
+          3620.000196980362,
+          3436.4278148665335
+        ]
+      },
+      "pp_req_throughput": {
+        "mean": 3528.7774475818374,
+        "std": 74.9473471544906,
+        "values": [
+          3529.904330898617,
+          3620.000196980362,
+          3436.4278148665335
+        ]
+      },
+      "tg_throughput": {
+        "mean": 69.70373023481174,
+        "std": 8.657277327161832,
+        "values": [
+          57.490883886445545,
+          75.06351820189262,
+          76.55678861609702
+        ]
+      },
+      "tg_req_throughput": {
+        "mean": 69.70373023481174,
+        "std": 8.657277327161832,
+        "values": [
+          57.490883886445545,
+          75.06351820189262,
+          76.55678861609702
+        ]
+      },
+      "peak_throughput": {
+        "mean": 70.33333333333333,
+        "std": 8.73053390247253,
+        "values": [
+          58.0,
+          76.0,
+          77.0
+        ]
+      },
+      "peak_req_throughput": {
+        "mean": 70.33333333333333,
+        "std": 8.73053390247253,
+        "values": [
+          58.0,
+          76.0,
+          77.0
+        ]
+      },
+      "ttfr": {
+        "mean": 584.4763610512018,
+        "std": 12.342085681975066,
+        "values": [
+          584.0289811603725,
+          569.5891110226512,
+          599.8109909705818
+        ]
+      },
+      "est_ppt": {
+        "mean": 580.6330755973855,
+        "std": 12.342085681975066,
+        "values": [
+          580.1856957065562,
+          565.7458255688349,
+          595.9677055167655
+        ]
+      },
+      "e2e_ttft": {
+        "mean": 584.5687296241522,
+        "std": 12.342854760815499,
+        "values": [
+          584.1079410165548,
+          569.6875439025462,
+          599.9107039533556
+        ]
+      },
+      "throughput_over_time": null,
+      "requests_throughput_over_time": null
+    },
+    {
+      "concurrency": 2,
+      "context_size": 65536,
+      "prompt_size": 2048,
+      "response_size": 128,
+      "is_context_prefill_phase": true,
+      "pp_throughput": null,
+      "pp_req_throughput": null,
+      "tg_throughput": null,
+      "tg_req_throughput": null,
+      "peak_throughput": null,
+      "peak_req_throughput": null,
+      "ttfr": null,
+      "est_ppt": null,
+      "e2e_ttft": null,
+      "throughput_over_time": null,
+      "requests_throughput_over_time": null
+    },
+    {
+      "concurrency": 2,
+      "context_size": 65536,
+      "prompt_size": 2048,
+      "response_size": 128,
+      "is_context_prefill_phase": false,
+      "pp_throughput": null,
+      "pp_req_throughput": null,
+      "tg_throughput": null,
+      "tg_req_throughput": null,
+      "peak_throughput": null,
+      "peak_req_throughput": null,
+      "ttfr": null,
+      "est_ppt": null,
+      "e2e_ttft": null,
+      "throughput_over_time": null,
+      "requests_throughput_over_time": null
+    }
+  ],
+  "recovered_from_task_cache": true
+}

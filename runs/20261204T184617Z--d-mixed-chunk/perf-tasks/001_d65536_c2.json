@@ -1,0 +1,47 @@
+{
+  "version": "0.4.0",
+  "timestamp": "2026-12-04 18:52:51Z",
+  "latency_mode": "api",
+  "latency_ms": 1.97649405648311,
+  "model": "RadixArk/Qwen4-35B-A3B-NVFP4",
+  "prefix_caching_enabled": true,
+  "max_concurrency": 2,
+  "benchmarks": [
+    {
+      "concurrency": 2,
+      "context_size": 65536,
+      "prompt_size": 2048,
+      "response_size": 128,
+      "is_context_prefill_phase": true,
+      "pp_throughput": null,
+      "pp_req_throughput": null,
+      "tg_throughput": null,
+      "tg_req_throughput": null,
+      "peak_throughput": null,
+      "peak_req_throughput": null,
+      "ttfr": null,
+      "est_ppt": null,
+      "e2e_ttft": null,
+      "throughput_over_time": null,
+      "requests_throughput_over_time": null
+    },
+    {
+      "concurrency": 2,
+      "context_size": 65536,
+      "prompt_size": 2048,
+      "response_size": 128,
+      "is_context_prefill_phase": false,
+      "pp_throughput": null,
+      "pp_req_throughput": null,
+      "tg_throughput": null,
+      "tg_req_throughput": null,
+      "peak_throughput": null,
+      "peak_req_throughput": null,
+      "ttfr": null,
+      "est_ppt": null,
+      "e2e_ttft": null,
+      "throughput_over_time": null,
+      "requests_throughput_over_time": null
+    }
+  ]
+}

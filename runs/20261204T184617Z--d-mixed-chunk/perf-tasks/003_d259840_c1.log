@@ -1,0 +1,18 @@
+llama-benchy (0.4.0)
+Date: 2026-12-04 18:52:52
+Benchmarking model: RadixArk/Qwen4-35B-A3B-NVFP4 at http://127.0.0.1:8000/v1
+Concurrency levels: [1]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Error loading tokenizer 'RadixArk/Qwen4-35B-A3B-NVFP4': Couldn't instantiate the backend tokenizer from one of: 
+(1) a `tokenizers` library serialization file, 
+(2) a slow tokenizer instance to convert or 
+(3) an equivalent slow tokenizer class to instantiate and convert. 
+You need to have sentencepiece or tiktoken installed to convert a slow tokenizer to a fast one. (lightweight tokenizer error: 404 Client Error. (Request ID: Root=1-6b130c05-37a240c97a9d88bc457ff17e;3235e916-2a29-4a26-a61b-c035beec641d)
+
+Entry Not Found for url: https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4/resolve/main/tokenizer.json.)
+Falling back to 'gpt2' tokenizer as approximation.
+Loading text from cache: ~/.cache/llama-benchy/cc6a0b5782734ee3b9069aa3b64cc62c.txt
+Total tokens available in text corpus: 159385
+Warming up...
+Warmup failed: Cannot connect to host 127.0.0.1:8000 ssl:default [Connect call failed ('127.0.0.1', 8000)]

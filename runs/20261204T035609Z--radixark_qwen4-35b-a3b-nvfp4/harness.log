@@ -1,0 +1,92 @@
+[2026-12-04T03:56:09+00:00] [setup] run 20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4 recipe=~/evals/recipes/RadixArk_Qwen4-35B-A3B-NVFP4.yml smoke=False dry_run=False
+[2026-12-04T03:56:09+00:00] [preflight] stopped sparkrun-proxy.service at 2026-12-04T03:56:09+00:00: ok (inactive=True)
+[2026-12-04T03:56:09+00:00] [preflight] stopping sparkrun workload sparkrun_1a3a4b3a80deba74_17246164b3d5 (~/recipes/RadixArk_Qwen4-35B-A3B-NVFP4.yml) on localhost
+[2026-12-04T03:56:17+00:00] [preflight] resource sampler started (10.0s) -> resources.jsonl
+[2026-12-04T03:56:17+00:00] [performance] benchmark llama-benchy skip_run=False args={"pp": [2048], "tg": [128], "depth": [65536, 259840], "concurrency": [1, 2, 4], "runs": 3, "prefix_caching": true}
+[2026-12-04T03:56:19+00:00] [performance] banner: ============================================================
+[2026-12-04T03:56:19+00:00] [performance] banner: sparkrun v0.4.1 — benchmark
+[2026-12-04T03:56:19+00:00] [performance] banner: ============================================================
+[2026-12-04T03:56:19+00:00] [performance] banner: Recipe:                ~/evals/recipes/RadixArk_Qwen4-35B-A3B-NVFP4.yml
+[2026-12-04T03:56:19+00:00] [performance] banner: Model:                 RadixArk/Qwen4-35B-A3B-NVFP4
+[2026-12-04T03:56:19+00:00] [performance] banner: Served as:             qwen4-35b-a3b
+[2026-12-04T03:56:19+00:00] [performance] banner: Runtime:               sglang
+[2026-12-04T03:56:19+00:00] [performance] banner: Declared image:        lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T03:56:19+00:00] [performance] banner: Benchmark Framework:   llama-benchy
+[2026-12-04T03:56:19+00:00] [performance] banner: Hosts:                 localhost
+[2026-12-04T03:56:19+00:00] [performance] banner: Mode:                  solo
+[2026-12-04T03:56:19+00:00] [performance] banner: 
+[2026-12-04T03:56:19+00:00] [performance] banner: Benchmark args:
+[2026-12-04T03:56:19+00:00] [performance] banner:   pp:                                 [2048]
+[2026-12-04T03:56:19+00:00] [performance] banner:   depth:                              [65536, 259840]
+[2026-12-04T03:56:19+00:00] [performance] banner:   prefix_caching:                     True
+[2026-12-04T03:56:19+00:00] [performance] banner:   tg:                                 [128]
+[2026-12-04T03:56:19+00:00] [performance] banner:   concurrency:                        [1, 2, 4]
+[2026-12-04T03:56:19+00:00] [performance] banner:   runs:                               3
+[2026-12-04T03:56:19+00:00] [performance] banner:   served_model_name:                  qwen4-35b-a3b
+[2026-12-04T03:56:19+00:00] [performance] banner:   extra_body:                         return_token_ids=false
+[2026-12-04T03:56:19+00:00] [performance] banner: ============================================================
+[2026-12-04T03:56:19+00:00] [performance] banner: 
+[2026-12-04T03:56:19+00:00] [performance] info: Benchmark ID:          bench_30fbc9b5c8b1
+[2026-12-04T03:56:19+00:00] [performance] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_30fbc9b5c8b1
+[2026-12-04T03:56:19+00:00] [performance] info: 
+[2026-12-04T03:56:19+00:00] [performance] info: Pinned llama-benchy version: 0.4.0
+[2026-12-04T03:56:31+00:00] [performance] info: 
+[2026-12-04T03:56:31+00:00] [performance] info: Pinned image SHA: sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T04:00:04+00:00] [performance] info: 
+[2026-12-04T04:00:04+00:00] [performance] schedule_started: RadixArk_Qwen4-35B-A3B-NVFP4
+[2026-12-04T04:00:04+00:00] [performance] task 0 start: d=65536 c=1
+[2026-12-04T04:01:32+00:00] [performance] task 0 end: success=True 88.45028921216726s
+[2026-12-04T04:01:32+00:00] [performance] task 1 start: d=65536 c=2
+[2026-12-04T04:03:57+00:00] [performance] task 1 end: success=True 144.21879706298932s
+[2026-12-04T04:03:57+00:00] [performance] task 2 start: d=65536 c=4
+[2026-12-04T04:08:42+00:00] [performance] task 2 end: success=True 285.3306321389973s
+[2026-12-04T04:08:42+00:00] [performance] task 3 start: d=259840 c=1
+[2026-12-04T04:13:22+00:00] [performance] task 3 end: success=True 279.76889214525s
+[2026-12-04T04:13:22+00:00] [performance] task 4 start: d=259840 c=2
+[2026-12-04T04:24:30+00:00] [performance] task 4 end: success=True 667.9572226097807s
+[2026-12-04T04:24:30+00:00] [performance] task 5 start: d=259840 c=4
+[2026-12-04T04:43:18+00:00] [performance] task 5 end: success=True 1128.049299266655s
+[2026-12-04T04:43:18+00:00] [performance] schedule_finished: 
+[2026-12-04T04:43:18+00:00] [performance] info: Results saved to: ~/evals/raw-runs/20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4/perf.yaml
+[2026-12-04T04:43:18+00:00] [performance] info: JSON output: ~/evals/raw-runs/20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4/perf.json
+[2026-12-04T04:43:18+00:00] [performance] info: CSV output: ~/evals/raw-runs/20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4/perf.csv
+[2026-12-04T04:43:19+00:00] [performance] phase performance: ok in 2821.5s 
+[2026-12-04T04:43:19+00:00] [tools] benchmark tool-eval-bench skip_run=True args={"ref": "v2.8.0", "trials": 3, "hardmode": true, "temperature": 0.0}
+[2026-12-04T04:43:19+00:00] [tools] banner: ============================================================
+[2026-12-04T04:43:19+00:00] [tools] banner: sparkrun v0.4.1 — benchmark
+[2026-12-04T04:43:19+00:00] [tools] banner: ============================================================
+[2026-12-04T04:43:19+00:00] [tools] banner: Recipe:                ~/evals/recipes/RadixArk_Qwen4-35B-A3B-NVFP4.yml
+[2026-12-04T04:43:19+00:00] [tools] banner: Model:                 RadixArk/Qwen4-35B-A3B-NVFP4
+[2026-12-04T04:43:19+00:00] [tools] banner: Served as:             qwen4-35b-a3b
+[2026-12-04T04:43:19+00:00] [tools] banner: Runtime:               sglang
+[2026-12-04T04:43:19+00:00] [tools] banner: Declared image:        lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T04:43:19+00:00] [tools] banner: Benchmark Framework:   tool-eval-bench
+[2026-12-04T04:43:19+00:00] [tools] banner: Hosts:                 localhost
+[2026-12-04T04:43:19+00:00] [tools] banner: Mode:                  solo
+[2026-12-04T04:43:19+00:00] [tools] banner: 
+[2026-12-04T04:43:19+00:00] [tools] banner: Benchmark args:
+[2026-12-04T04:43:19+00:00] [tools] banner:   ref:                                v2.8.0
+[2026-12-04T04:43:19+00:00] [tools] banner:   parallel:                           1
+[2026-12-04T04:43:19+00:00] [tools] banner:   timeout:                            120
+[2026-12-04T04:43:19+00:00] [tools] banner:   max_turns:                          8
+[2026-12-04T04:43:19+00:00] [tools] banner:   temperature:                        0.0
+[2026-12-04T04:43:19+00:00] [tools] banner:   trials:                             3
+[2026-12-04T04:43:19+00:00] [tools] banner:   hardmode:                           True
+[2026-12-04T04:43:19+00:00] [tools] banner: ============================================================
+[2026-12-04T04:43:19+00:00] [tools] banner: 
+[2026-12-04T04:43:19+00:00] [tools] info: Benchmark ID:          bench_6d24b4c13a18
+[2026-12-04T04:43:19+00:00] [tools] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_6d24b4c13a18
+[2026-12-04T04:43:19+00:00] [tools] info: 
+[2026-12-04T04:43:19+00:00] [tools] info: 
+[2026-12-04T04:43:19+00:00] [tools] schedule_started: RadixArk_Qwen4-35B-A3B-NVFP4
+[2026-12-04T04:43:19+00:00] [tools] task 0 start: tool evaluation suite
+[2026-12-04T05:33:38+00:00] [tools] task 0 end: success=True 3019.3869487172924s
+[2026-12-04T05:33:38+00:00] [tools] schedule_finished: 
+[2026-12-04T05:33:39+00:00] [tools] info: Results saved to: ~/evals/raw-runs/20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4/tools.yaml
+[2026-12-04T05:33:39+00:00] [tools] info: JSON output: ~/evals/raw-runs/20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4/tools.json
+[2026-12-04T05:33:39+00:00] [tools] info: CSV output: ~/evals/raw-runs/20261204T035609Z--radixark_qwen4-35b-a3b-nvfp4/tools.csv
+[2026-12-04T05:33:40+00:00] [tools] phase tools: ok in 3021.9s 
+[2026-12-04T05:33:41+00:00] [tools] saved server logs of sparkrun_1a3a4b3a80deba74_8b24755fe4b8_solo
+[2026-12-04T05:33:41+00:00] [teardown] stopping inference via sparkrun.api.stop({'workload_id': 'sparkrun_1a3a4b3a80deba74_8b24755fe4b8'})
+[2026-12-04T05:33:44+00:00] [teardown] stop result: StopResult(workload_id='sparkrun_1a3a4b3a80deba74_8b24755fe4b8', hosts_targeted=('localhost',), containers_removed=1, errors=(), hosts_failed=(), dry_run=False)
+[2026-12-04T05:33:44+00:00] [teardown] started sparkrun-proxy.service at 2026-12-04T05:33:44+00:00: ok (active=True)

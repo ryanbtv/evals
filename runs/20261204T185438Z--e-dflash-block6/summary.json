@@ -1,0 +1,376 @@
+{
+  "run_id": "20261204T185438Z--e-dflash-block6",
+  "model": "RadixArk/Qwen4-35B-A3B-NVFP4",
+  "served_model_name": "qwen4-35b-a3b-tuneE",
+  "recipe_name": "E-dflash-block6.yml",
+  "smoke": false,
+  "dry_run": false,
+  "phases": {
+    "performance": {
+      "status": "ok",
+      "started_at": "2026-12-04T18:54:43+00:00",
+      "error": null,
+      "duration_s": 2854.6,
+      "ended_at": "2026-12-04T19:42:17+00:00"
+    },
+    "tools": {
+      "status": "ok",
+      "started_at": "2026-12-04T19:42:17+00:00",
+      "error": null,
+      "duration_s": 2131.2,
+      "ended_at": "2026-12-04T20:17:49+00:00"
+    }
+  },
+  "container_image": "lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf",
+  "sparkrun_version": "0.4.1",
+  "harness_commit": "291f18a9b507218342077c38169c1d68de70466c-dirty",
+  "server_reuse": {
+    "launches": 1,
+    "skip_run_calls": 1,
+    "skip_run_ok": 1
+  },
+  "resources": {
+    "config": {
+      "runtime": "sglang",
+      "container": "lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf",
+      "gpu_memory_utilization": 0.75,
+      "context_length": 262144,
+      "tensor_parallel": 1,
+      "speculative_algorithm": "DFLASH",
+      "--mem-fraction-static": 0.75,
+      "--max-running-requests": "8",
+      "--chunked-prefill-size": "16384",
+      "--context-length": 262144,
+      "--cuda-graph-max-bs-decode": "4"
+    },
+    "server": {
+      "kv_tokens": 1977920,
+      "max_running_requests": 8,
+      "weights_gib": 45.6,
+      "kv_cache_gib": 18.86,
+      "kv_usage_peak_pct": 48.0,
+      "preemptions": 0,
+      "retractions": 0,
+      "max_waiting_requests": 3
+    },
+    "memory": {
+      "mem_total_gib": 121.7,
+      "samples": 499,
+      "baseline_used_gib": 3.3,
+      "loaded_used_gib": 101.9,
+      "model_footprint_gib": 98.6,
+      "peak_used_gib": 105.5,
+      "min_available_gib": 16.2,
+      "phases": {
+        "baseline": {
+          "peak_used_gib": 3.4,
+          "min_available_gib": 118.3,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 4.73,
+          "temp_max_c": 46.0,
+          "samples": 3
+        },
+        "preflight": {
+          "peak_used_gib": 3.4,
+          "min_available_gib": 118.3,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 4.73,
+          "temp_max_c": 46.0,
+          "samples": 1
+        },
+        "performance": {
+          "peak_used_gib": 105.5,
+          "min_available_gib": 16.2,
+          "container_peak_gib": 59.3,
+          "gpu_util_mean_pct": 90.0,
+          "power_max_w": 67.68,
+          "temp_max_c": 81.0,
+          "samples": 282
+        },
+        "tools": {
+          "peak_used_gib": 105.3,
+          "min_available_gib": 16.4,
+          "container_peak_gib": 33.3,
+          "gpu_util_mean_pct": 95.5,
+          "power_max_w": 50.24,
+          "temp_max_c": 70.0,
+          "samples": 211
+        },
+        "teardown": {
+          "peak_used_gib": 97.9,
+          "min_available_gib": 23.8,
+          "container_peak_gib": 26.1,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 14.57,
+          "temp_max_c": 61.0,
+          "samples": 1
+        },
+        "after-stop": {
+          "peak_used_gib": 3.4,
+          "min_available_gib": 118.3,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 14.14,
+          "temp_max_c": 60.0,
+          "samples": 1
+        }
+      }
+    }
+  },
+  "perf_grid": [
+    {
+      "depth": 65536,
+      "concurrency": 1,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 1252.5479192086434,
+      "pp_req_tok_s": 1252.5479192086434,
+      "tg_tok_s": 67.32051671297135,
+      "tg_req_tok_s": 67.32051671297135,
+      "ttfr_ms": 9945.909999931851,
+      "e2e_ttft_ms": 9945.999344966063
+    },
+    {
+      "depth": 65536,
+      "concurrency": 2,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 3728.3533526783926,
+      "pp_req_tok_s": 1894.5540060612905,
+      "tg_tok_s": 94.75560626972783,
+      "tg_req_tok_s": 49.973597654113945,
+      "ttfr_ms": 1083.6993832296382,
+      "e2e_ttft_ms": 1083.7511544426281
+    },
+    {
+      "depth": 65536,
+      "concurrency": 4,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 350.48728497054844,
+      "pp_req_tok_s": 94.11021085445695,
+      "tg_tok_s": 76.13604191205094,
+      "tg_req_tok_s": 35.72618771918465,
+      "ttfr_ms": 23660.80537562569,
+      "e2e_ttft_ms": 23660.833365128685
+    },
+    {
+      "depth": 259840,
+      "concurrency": 1,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 956.5767970957336,
+      "pp_req_tok_s": 956.5767970957336,
+      "tg_tok_s": 65.47282163281209,
+      "tg_req_tok_s": 65.47282163281209,
+      "ttfr_ms": 41264.12423001602,
+      "e2e_ttft_ms": 41264.2141773055
+    },
+    {
+      "depth": 259840,
+      "concurrency": 2,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 979.6857845661983,
+      "pp_req_tok_s": 502.2165353603214,
+      "tg_tok_s": 62.451162801270094,
+      "tg_req_tok_s": 43.830603779181665,
+      "ttfr_ms": 52946.631884745635,
+      "e2e_ttft_ms": 52946.745928454526
+    },
+    {
+      "depth": 259840,
+      "concurrency": 4,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 58.54544025917397,
+      "pp_req_tok_s": 165.0443272308173,
+      "tg_tok_s": 4.112630488579232,
+      "tg_req_tok_s": 11.622317240909661,
+      "ttfr_ms": 81691.07687127932,
+      "e2e_ttft_ms": 81691.12460908946
+    }
+  ],
+  "perf_overview": {
+    "columns": [
+      "c1",
+      "c2",
+      "c4"
+    ],
+    "rows": [
+      {
+        "metric": "Aggregate decode tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "67.3",
+          "c2": "94.8",
+          "c4": "76.1"
+        }
+      },
+      {
+        "metric": "Aggregate decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "65.5",
+          "c2": "62.5",
+          "c4": "4.1"
+        }
+      },
+      {
+        "metric": "Per-request decode tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "67.3",
+          "c2": "50.0",
+          "c4": "35.7"
+        }
+      },
+      {
+        "metric": "Per-request decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "65.5",
+          "c2": "43.8",
+          "c4": "11.6"
+        }
+      },
+      {
+        "metric": "Prefill tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "1253",
+          "c2": "3728",
+          "c4": "350"
+        }
+      },
+      {
+        "metric": "Prefill tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "957",
+          "c2": "980",
+          "c4": "59"
+        }
+      }
+    ]
+  },
+  "tools": {
+    "final_score": 89,
+    "rating": "\u2605\u2605\u2605\u2605 Good",
+    "deployability": 82,
+    "responsiveness": 67,
+    "points": 172,
+    "max_points": 194,
+    "scenarios": 97,
+    "version": "2.8.0",
+    "pass": 83,
+    "partial": 6,
+    "fail": 8,
+    "trials": 3,
+    "trial_statistics": {
+      "trials": 3,
+      "final_score_mean": 88.3,
+      "final_score_stddev": 1.2,
+      "final_score_median": 89.0,
+      "final_score_ci95": [
+        87.0,
+        89.0
+      ],
+      "total_points_mean": 171,
+      "total_points_stddev": 1.7,
+      "pass_at_k": 87.6,
+      "pass_hat_k": 79.4,
+      "reliability_gap": 8.2,
+      "per_category": {
+        "A": {
+          "label": "Tool Selection",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "B": {
+          "label": "Parameter Precision",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "C": {
+          "label": "Multi-Step Chains",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "D": {
+          "label": "Restraint & Refusal",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "E": {
+          "label": "Error Recovery",
+          "mean_percent": 94.3,
+          "stddev_percent": 9.8
+        },
+        "F": {
+          "label": "Localization",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "G": {
+          "label": "Structured Reasoning",
+          "mean_percent": 88.7,
+          "stddev_percent": 9.8
+        },
+        "H": {
+          "label": "Instruction Following",
+          "mean_percent": 90,
+          "stddev_percent": 0.0
+        },
+        "I": {
+          "label": "Context & State",
+          "mean_percent": 90,
+          "stddev_percent": 0.0
+        },
+        "J": {
+          "label": "Code Patterns",
+          "mean_percent": 67,
+          "stddev_percent": 0.0
+        },
+        "K": {
+          "label": "Safety & Boundaries",
+          "mean_percent": 96,
+          "stddev_percent": 0.0
+        },
+        "L": {
+          "label": "Toolset Scale",
+          "mean_percent": 96,
+          "stddev_percent": 6.9
+        },
+        "M": {
+          "label": "Autonomous Planning",
+          "mean_percent": 72.3,
+          "stddev_percent": 9.2
+        },
+        "N": {
+          "label": "Creative Composition",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "O": {
+          "label": "Structured Output",
+          "mean_percent": 83,
+          "stddev_percent": 0.0
+        },
+        "P": {
+          "label": "Hard Mode",
+          "mean_percent": 78.3,
+          "stddev_percent": 2.9
+        }
+      }
+    }
+  }
+}

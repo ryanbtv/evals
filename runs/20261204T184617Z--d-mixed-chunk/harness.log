@@ -1,0 +1,134 @@
+[2026-12-04T18:46:17+00:00] [setup] run 20261204T184617Z--d-mixed-chunk recipe=~/evals/recipes/qwen4-tuning/D-mixed-chunk.yml smoke=False dry_run=False
+[2026-12-04T18:46:18+00:00] [preflight] stopped sparkrun-proxy.service at 2026-12-04T18:46:18+00:00: ok (inactive=True)
+[2026-12-04T18:46:18+00:00] [preflight] nothing to stop
+[2026-12-04T18:46:22+00:00] [preflight] resource sampler started (10.0s) -> resources.jsonl
+[2026-12-04T18:46:22+00:00] [performance] benchmark llama-benchy skip_run=False args={"pp": [2048], "tg": [128], "depth": [65536, 259840], "concurrency": [1, 2, 4], "runs": 3, "prefix_caching": true}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-04T18:46:23+00:00] [performance] banner: ============================================================
+[2026-12-04T18:46:23+00:00] [performance] banner: sparkrun v0.4.1 — benchmark
+[2026-12-04T18:46:23+00:00] [performance] banner: ============================================================
+[2026-12-04T18:46:23+00:00] [performance] banner: Recipe:                ~/evals/recipes/qwen4-tuning/D-mixed-chunk.yml
+[2026-12-04T18:46:23+00:00] [performance] banner: Model:                 RadixArk/Qwen4-35B-A3B-NVFP4
+[2026-12-04T18:46:23+00:00] [performance] banner: Served as:             qwen4-35b-a3b-tuneD
+[2026-12-04T18:46:23+00:00] [performance] banner: Runtime:               sglang
+[2026-12-04T18:46:23+00:00] [performance] banner: Declared image:        lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T18:46:23+00:00] [performance] banner: Benchmark Framework:   llama-benchy
+[2026-12-04T18:46:23+00:00] [performance] banner: Hosts:                 localhost
+[2026-12-04T18:46:23+00:00] [performance] banner: Mode:                  solo
+[2026-12-04T18:46:23+00:00] [performance] banner: 
+[2026-12-04T18:46:23+00:00] [performance] banner: Benchmark args:
+[2026-12-04T18:46:23+00:00] [performance] banner:   pp:                                 [2048]
+[2026-12-04T18:46:23+00:00] [performance] banner:   depth:                              [65536, 259840]
+[2026-12-04T18:46:23+00:00] [performance] banner:   prefix_caching:                     True
+[2026-12-04T18:46:23+00:00] [performance] banner:   tg:                                 [128]
+[2026-12-04T18:46:23+00:00] [performance] banner:   concurrency:                        [1, 2, 4]
+[2026-12-04T18:46:23+00:00] [performance] banner:   runs:                               3
+[2026-12-04T18:46:23+00:00] [performance] banner:   served_model_name:                  qwen4-35b-a3b-tuneD
+[2026-12-04T18:46:23+00:00] [performance] banner:   extra_body:                         return_token_ids=false
+[2026-12-04T18:46:23+00:00] [performance] banner: ============================================================
+[2026-12-04T18:46:23+00:00] [performance] banner: 
+[2026-12-04T18:46:23+00:00] [performance] info: Benchmark ID:          bench_0369c6ca823d
+[2026-12-04T18:46:23+00:00] [performance] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_0369c6ca823d
+[2026-12-04T18:46:23+00:00] [performance] info: 
+[2026-12-04T18:46:25+00:00] [performance] info: Pinned llama-benchy version: 0.4.0
+[2026-12-04T18:46:37+00:00] [performance] info: 
+[2026-12-04T18:46:37+00:00] [performance] info: Pinned image SHA: sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T18:51:11+00:00] [performance] info: 
+[2026-12-04T18:51:11+00:00] [performance] schedule_started: D-mixed-chunk
+[2026-12-04T18:51:11+00:00] [performance] task 0 start: d=65536 c=1
+[2026-12-04T18:52:29+00:00] [performance] task 0 end: success=True 78.0791193577461s
+[2026-12-04T18:52:29+00:00] [performance] task 1 start: d=65536 c=2
+[2026-12-04T18:52:51+00:00] [performance] task 1 end: success=True 22.078132551163435s
+[2026-12-04T18:52:51+00:00] [performance] task 2 start: d=65536 c=4
+[2026-12-04T18:52:52+00:00] [performance] task 2 end: success=False 1.2777896588668227s
+[2026-12-04T18:52:52+00:00] [performance] task 3 start: d=259840 c=1
+[2026-12-04T18:52:54+00:00] [performance] task 3 end: success=False 1.3189138532616198s
+[2026-12-04T18:52:54+00:00] [performance] task 4 start: d=259840 c=2
+[2026-12-04T18:52:55+00:00] [performance] task 4 end: success=False 1.3015251709148288s
+[2026-12-04T18:52:55+00:00] [performance] task 5 start: d=259840 c=4
+[2026-12-04T18:52:56+00:00] [performance] task 5 end: success=False 1.3554457779973745s
+[2026-12-04T18:52:56+00:00] [performance] schedule_finished: 
+[2026-12-04T18:52:56+00:00] [performance] info: 
+[2026-12-04T18:52:56+00:00] [performance] info: Benchmark incomplete; you can resume later
+[2026-12-04T18:52:56+00:00] [performance] recovered 2 task result(s) from ~/.cache/sparkrun/benchmarks/bench_0369c6ca823d into perf.json
+[2026-12-04T18:52:56+00:00] [performance] benchmark error: BenchmarkFailed: Benchmark incomplete; schedule did not complete
+[2026-12-04T18:52:57+00:00] [performance] phase performance: failed in 394.8s BenchmarkFailed: Benchmark incomplete; schedule did not complete; cells: d65536c2:fail, d65536c4:fail, d259840c1:fail, d259840c2:fail, d259840c4:fail
+[2026-12-04T18:52:57+00:00] [tools] benchmark tool-eval-bench skip_run=False args={"ref": "v2.8.0", "trials": 3, "hardmode": true, "temperature": 0.0}
+[2026-12-04T18:52:58+00:00] [tools] banner: ============================================================
+[2026-12-04T18:52:58+00:00] [tools] banner: sparkrun v0.4.1 — benchmark
+[2026-12-04T18:52:58+00:00] [tools] banner: ============================================================
+[2026-12-04T18:52:58+00:00] [tools] banner: Recipe:                ~/evals/recipes/qwen4-tuning/D-mixed-chunk.yml
+[2026-12-04T18:52:58+00:00] [tools] banner: Model:                 RadixArk/Qwen4-35B-A3B-NVFP4
+[2026-12-04T18:52:58+00:00] [tools] banner: Served as:             qwen4-35b-a3b-tuneD
+[2026-12-04T18:52:58+00:00] [tools] banner: Runtime:               sglang
+[2026-12-04T18:52:58+00:00] [tools] banner: Declared image:        lmsysorg/sglang@sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+[2026-12-04T18:52:58+00:00] [tools] banner: Benchmark Framework:   tool-eval-bench
+[2026-12-04T18:52:58+00:00] [tools] banner: Hosts:                 localhost
+[2026-12-04T18:52:58+00:00] [tools] banner: Mode:                  solo
+[2026-12-04T18:52:58+00:00] [tools] banner: 
+[2026-12-04T18:52:58+00:00] [tools] banner: Benchmark args:
+[2026-12-04T18:52:58+00:00] [tools] banner:   ref:                                v2.8.0
+[2026-12-04T18:52:58+00:00] [tools] banner:   parallel:                           1
+[2026-12-04T18:52:58+00:00] [tools] banner:   timeout:                            120
+[2026-12-04T18:52:58+00:00] [tools] banner:   max_turns:                          8
+[2026-12-04T18:52:58+00:00] [tools] banner:   temperature:                        0.0
+[2026-12-04T18:52:58+00:00] [tools] banner:   trials:                             3
+[2026-12-04T18:52:58+00:00] [tools] banner:   hardmode:                           True
+[2026-12-04T18:52:58+00:00] [tools] banner: ============================================================
+[2026-12-04T18:52:58+00:00] [tools] banner: 
+[2026-12-04T18:52:58+00:00] [tools] info: Benchmark ID:          bench_f056e0cd50d6
+[2026-12-04T18:52:58+00:00] [tools] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_f056e0cd50d6
+[2026-12-04T18:52:58+00:00] [tools] info: 
+[2026-12-04T18:53:10+00:00] [tools] info: 
+[2026-12-04T18:53:10+00:00] [tools] info: Pinned image SHA: sha256:ee7b5f2e97a68a122f172f26bbb6bc76f7f3e505999f302059364fd4d44eefaf
+Traceback (most recent call last):
+  File "~/evals/bench/driver.py", line 328, in phase
+    err = fn()
+  File "~/evals/bench/driver.py", line 390, in run_tools
+    result, err = self.bench(category="tools", framework=c["framework"], bench_args=c["bench_args"], output=self.dir / "tools.yaml", timeout=c["timeout_s"])
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/evals/bench/driver.py", line 242, in bench
+    result = benchmark(opts, sctx=self.sctx)
+  File "~/.local/share/uv/tools/sparkrun/lib/python3.14/site-packages/sparkrun/diagnostics/session.py", line 327, in wrapped
+    result = function(*bound.args, **bound.kwargs)
+  File "~/.local/share/uv/tools/sparkrun/lib/python3.14/site-packages/sparkrun/core/coordination.py", line 177, in invoke
+    return function(*bound.args, **bound.kwargs)
+  File "~/.local/share/uv/tools/sparkrun/lib/python3.14/site-packages/sparkrun/api/_benchmark.py", line 2139, in benchmark
+    bench_result = _execute_benchmark(effective_options, sctx=sctx, emitter=emitter)
+  File "~/.local/share/uv/tools/sparkrun/lib/python3.14/site-packages/sparkrun/api/_benchmark.py", line 1207, in _execute_benchmark
+    readiness = wait_for_serve_ready(
+        launch_result,
+    ...<2 lines>...
+        health_retry_interval=5,
+    )
+  File "~/.local/share/uv/tools/sparkrun/lib/python3.14/site-packages/sparkrun/core/launcher.py", line 2362, in wait_for_serve_ready
+    return observe_launch(
+        result,
+    ...<6 lines>...
+        observer=observer,
+    )
+  File "~/.local/share/uv/tools/sparkrun/lib/python3.14/site-packages/sparkrun/orchestration/startup.py", line 211, in observe_launch
+    observation = run_probe(
+        host,
+    ...<16 lines>...
+        cancel=cancel,
+    )
+  File "~/.local/share/uv/tools/sparkrun/lib/python3.14/site-packages/sparkrun/orchestration/startup.py", line 138, in run_probe
+    stdout, stderr = process.communicate(pending, timeout=wait)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2153, in _communicate
+    ready = selector.select(timeout)
+  File "/usr/lib/python3.14/selectors.py", line 398, in select
+    fd_event_list = self._selector.poll(timeout)
+  File "~/evals/bench/driver.py", line 687, in <lambda>
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+                                             ~~~~~~~~^^^^^
+SystemExit: 143
+[2026-12-04T18:53:40+00:00] [tools] phase tools: crashed in 43.8s SystemExit: 143
+[2026-12-04T18:53:40+00:00] [tools] saved server logs of sparkrun_f3798478418059e7_308da282e049_solo
+[2026-12-04T18:53:40+00:00] [teardown] stopping inference via sparkrun.api.stop({'recipe': '~/evals/recipes/qwen4-tuning/D-mixed-chunk.yml', 'cluster': None})
+[2026-12-04T18:53:43+00:00] [teardown] stop result: StopResult(workload_id='sparkrun_f3798478418059e7_308da282e049', hosts_targeted=('localhost',), containers_removed=1, errors=(), hosts_failed=(), dry_run=False)
+[2026-12-04T18:53:43+00:00] [teardown] started sparkrun-proxy.service at 2026-12-04T18:53:43+00:00: ok (active=True)

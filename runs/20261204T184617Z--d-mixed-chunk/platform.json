@@ -1,0 +1,94 @@
+{
+  "hostname_class": "NVIDIA DGX Spark",
+  "gpu": "NVIDIA GB10, 580.178.04, [N/A], 12.1",
+  "driver": "580.178.04",
+  "cuda": "13.0",
+  "cpu_arch": "aarch64",
+  "cpu_model": "Model name:                              Cortex-A725\nModel name:                              Cortex-X925",
+  "memory": "total        used        free      shared  buff/cache   available\nMem:           121Gi       3.4Gi       105Gi       2.0Mi        13Gi       118Gi\nSwap:             0B          0B          0B",
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-1018-nvidia",
+  "docker": "29.9.1",
+  "python": "3.14.4",
+  "sparkrun_version": "0.4.1",
+  "harness_commit": "291f18a9b507218342077c38169c1d68de70466c-dirty",
+  "config": {
+    "harness_version": 2,
+    "target": {
+      "solo": true,
+      "cluster": null,
+      "health_timeout_s": 10
+    },
+    "preflight": {
+      "keep_containers": [
+        "caddy",
+        "bifrost",
+        "dockhand",
+        "dockhand-postgres"
+      ],
+      "systemd_units": [
+        "dgx-model-stacks.service"
+      ],
+      "proxy_unit": "sparkrun-proxy.service"
+    },
+    "performance": {
+      "framework": "llama-benchy",
+      "bench_args": {
+        "pp": [
+          2048
+        ],
+        "tg": [
+          128
+        ],
+        "depth": [
+          65536,
+          259840
+        ],
+        "concurrency": [
+          1,
+          2,
+          4
+        ],
+        "runs": 3,
+        "prefix_caching": true
+      },
+      "timeout_s": 14400
+    },
+    "tools": {
+      "framework": "tool-eval-bench",
+      "bench_args": {
+        "ref": "v2.8.0",
+        "trials": 3,
+        "hardmode": true,
+        "temperature": 0.0
+      },
+      "timeout_s": 21600
+    },
+    "resources": {
+      "interval_s": 10,
+      "baseline_samples": 3
+    },
+    "smoke": false
+  },
+  "run_id": "20261204T184617Z--d-mixed-chunk",
+  "framework_versions": {
+    "tool-eval-bench": "v2.8.0",
+    "llama-benchy": "0.4.0"
+  },
+  "preflight": {
+    "sparkrun_workloads": [],
+    "systemd_units": [],
+    "containers": [],
+    "errors": []
+  },
+  "proxy": {
+    "unit": "sparkrun-proxy.service",
+    "was_active": true,
+    "stopped_at": "2026-12-04T18:46:18+00:00",
+    "started_at": "2026-12-04T18:53:43+00:00",
+    "stop_result": "ok",
+    "start_result": "ok",
+    "active_after_restart": true
+  },
+  "server_stopped": true
+}
