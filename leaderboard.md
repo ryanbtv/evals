@@ -8,6 +8,8 @@ Memory columns are unified-memory GiB: footprint = used after load minus baselin
 
 | Run | Model | Short depth | tg/req c1 | tg/req c4 | pp c1 | Long depth | tg/req c1 | tg/req c4 | pp c1 | Tools score | Model footprint GiB | Peak used GiB | Min available GiB |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [20261206T115553Z--unsloth_qwen4-35b-a3b-ud-q4_k_xl](runs/20261206T115553Z--unsloth_qwen4-35b-a3b-ud-q4_k_xl/summary.md) | qwen4-35b-a3b-gguf-q4_k_xl | 65536 | 52.6 | 17.1 | 1633 | 259840 | 27.3 | 5.3 | 991 | 88 | 62.2 | 75.0 | 46.6 |
+| [20261206T044003Z--unsloth_qwen4-35b-a3b-ud-q6_k_xl](runs/20261206T044003Z--unsloth_qwen4-35b-a3b-ud-q6_k_xl/summary.md) | qwen4-35b-a3b-gguf-q6_k_xl | 65536 | 48.1 | 15.9 | 1476 | 259840 | 26.6 | 5.2 | 953 | 84 | 65.8 | 80.3 | 41.4 |
 | [20261204T185438Z--e-dflash-block6](runs/20261204T185438Z--e-dflash-block6/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 67.3 | 35.7 | 1253 | 259840 | 65.5 | 11.6 | 957 | 89 | 98.6 | 105.5 | 16.2 |
 | [20261204T184617Z--d-mixed-chunk](runs/20261204T184617Z--d-mixed-chunk/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 69.7 | FAIL | 3529 | 259840 | FAIL | FAIL | FAIL | n/a | 101.3 | 105.1 | 16.6 |
 | [20261204T164606Z--c-dflash2-chunk16k](runs/20261204T164606Z--c-dflash2-chunk16k/summary.md) | RadixArk/Qwen4-35B-A3B-NVFP4 | 65536 | 67.7 | 20.2 | 3546 | 259840 | 62.5 | 18.6 | 1829 | 87 | 98.3 | 105.3 | 16.4 |

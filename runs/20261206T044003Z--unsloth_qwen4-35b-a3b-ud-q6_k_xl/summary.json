@@ -1,0 +1,353 @@
+{
+  "run_id": "20261206T044003Z--unsloth_qwen4-35b-a3b-ud-q6_k_xl",
+  "model": "qwen4-35b-a3b-gguf-q6_k_xl",
+  "served_model_name": "qwen4-35b-a3b-gguf-q6_k_xl",
+  "recipe_name": "unsloth_Qwen4-35B-A3B-UD-Q6_K_XL.yml",
+  "smoke": false,
+  "dry_run": false,
+  "phases": {
+    "performance": {
+      "status": "ok",
+      "started_at": "2026-12-06T04:40:08+00:00",
+      "error": null,
+      "duration_s": 6612.0,
+      "ended_at": "2026-12-06T06:30:20+00:00"
+    },
+    "tools": {
+      "status": "ok",
+      "started_at": "2026-12-06T06:30:20+00:00",
+      "error": null,
+      "duration_s": 2190.9,
+      "ended_at": "2026-12-06T07:06:51+00:00"
+    }
+  },
+  "container_image": "ghcr.io/ggml-org/llama.cpp@sha256:8ecbe719ef08bfbc33b5588b3af8a024c60b00dd2657c19af3625f0cd1afd069",
+  "sparkrun_version": "0.4.1",
+  "harness_commit": "291f18a9b507218342077c38169c1d68de70466c-dirty",
+  "server_reuse": {
+    "launches": 1,
+    "skip_run_calls": 1,
+    "skip_run_ok": 1
+  },
+  "resources": {
+    "config": {
+      "runtime": "llama-cpp",
+      "container": "ghcr.io/ggml-org/llama.cpp@sha256:8ecbe719ef08bfbc33b5588b3af8a024c60b00dd2657c19af3625f0cd1afd069",
+      "context_length": 262144
+    },
+    "server": {
+      "preemptions": 0,
+      "retractions": 0
+    },
+    "memory": {
+      "mem_total_gib": 121.7,
+      "samples": 879,
+      "baseline_used_gib": 3.6,
+      "loaded_used_gib": 69.4,
+      "model_footprint_gib": 65.8,
+      "peak_used_gib": 80.3,
+      "min_available_gib": 41.4,
+      "phases": {
+        "baseline": {
+          "peak_used_gib": 3.6,
+          "min_available_gib": 118.1,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 13.3,
+          "temp_max_c": 56.0,
+          "samples": 3
+        },
+        "preflight": {
+          "peak_used_gib": 3.6,
+          "min_available_gib": 118.1,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 6.21,
+          "temp_max_c": 54.0,
+          "samples": 1
+        },
+        "performance": {
+          "peak_used_gib": 79.9,
+          "min_available_gib": 41.8,
+          "container_peak_gib": 49.8,
+          "gpu_util_mean_pct": 93.3,
+          "power_max_w": 70.86,
+          "temp_max_c": 80.0,
+          "samples": 656
+        },
+        "tools": {
+          "peak_used_gib": 80.3,
+          "min_available_gib": 41.4,
+          "container_peak_gib": 51.7,
+          "gpu_util_mean_pct": 85.6,
+          "power_max_w": 52.72,
+          "temp_max_c": 73.0,
+          "samples": 218
+        },
+        "after-stop": {
+          "peak_used_gib": 3.5,
+          "min_available_gib": 118.2,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 15.41,
+          "temp_max_c": 64.0,
+          "samples": 1
+        }
+      }
+    }
+  },
+  "perf_grid": [
+    {
+      "depth": 65536,
+      "concurrency": 1,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 1475.7026450164067,
+      "pp_req_tok_s": 1475.7026450164067,
+      "tg_tok_s": 48.146695639180344,
+      "tg_req_tok_s": 48.146695639180344,
+      "ttfr_ms": 1389.7147585327427,
+      "e2e_ttft_ms": 1389.7147585327427
+    },
+    {
+      "depth": 65536,
+      "concurrency": 2,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 1151.008200911495,
+      "pp_req_tok_s": 588.0698429871592,
+      "tg_tok_s": 57.540543296772135,
+      "tg_req_tok_s": 29.84174430440237,
+      "ttfr_ms": 3486.0548321933798,
+      "e2e_ttft_ms": 3486.0548321933798
+    },
+    {
+      "depth": 65536,
+      "concurrency": 4,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 921.2915350416866,
+      "pp_req_tok_s": 250.87669452417538,
+      "tg_tok_s": 53.16530618453291,
+      "tg_req_tok_s": 15.920251589824561,
+      "ttfr_ms": 8219.254254014231,
+      "e2e_ttft_ms": 8219.254254014231
+    },
+    {
+      "depth": 259840,
+      "concurrency": 1,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 953.0200424796876,
+      "pp_req_tok_s": 953.0200424796876,
+      "tg_tok_s": 26.61275372475238,
+      "tg_req_tok_s": 26.61275372475238,
+      "ttfr_ms": 2152.2466770062842,
+      "e2e_ttft_ms": 2152.2466770062842
+    },
+    {
+      "depth": 259840,
+      "concurrency": 2,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 566.332716911595,
+      "pp_req_tok_s": 289.2606931390543,
+      "tg_tok_s": 25.005657549336746,
+      "tg_req_tok_s": 13.210724893763041,
+      "ttfr_ms": 7087.864968460053,
+      "e2e_ttft_ms": 7087.864968460053
+    },
+    {
+      "depth": 259840,
+      "concurrency": 4,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 27.89533466675624,
+      "pp_req_tok_s": 59.30962872116825,
+      "tg_tok_s": 9.790924170558755,
+      "tg_req_tok_s": 5.230826028658411,
+      "ttfr_ms": 176035.29524345262,
+      "e2e_ttft_ms": 176035.29524345262
+    }
+  ],
+  "perf_overview": {
+    "columns": [
+      "c1",
+      "c2",
+      "c4"
+    ],
+    "rows": [
+      {
+        "metric": "Aggregate decode tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "48.1",
+          "c2": "57.5",
+          "c4": "53.2"
+        }
+      },
+      {
+        "metric": "Aggregate decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "26.6",
+          "c2": "25.0",
+          "c4": "9.8"
+        }
+      },
+      {
+        "metric": "Per-request decode tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "48.1",
+          "c2": "29.8",
+          "c4": "15.9"
+        }
+      },
+      {
+        "metric": "Per-request decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "26.6",
+          "c2": "13.2",
+          "c4": "5.2"
+        }
+      },
+      {
+        "metric": "Prefill tok/s",
+        "depth": 65536,
+        "values": {
+          "c1": "1476",
+          "c2": "1151",
+          "c4": "921"
+        }
+      },
+      {
+        "metric": "Prefill tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "953",
+          "c2": "566",
+          "c4": "28"
+        }
+      }
+    ]
+  },
+  "tools": {
+    "final_score": 84,
+    "rating": "\u2605\u2605\u2605\u2605 Good",
+    "deployability": 78,
+    "responsiveness": 64,
+    "points": 161,
+    "max_points": 192,
+    "scenarios": 97,
+    "version": "2.8.0",
+    "pass": 74,
+    "partial": 13,
+    "fail": 10,
+    "trials": 3,
+    "trial_statistics": {
+      "trials": 3,
+      "final_score_mean": 84,
+      "final_score_stddev": 0.0,
+      "final_score_median": 84.0,
+      "final_score_ci95": [
+        84.0,
+        84.0
+      ],
+      "total_points_mean": 161,
+      "total_points_stddev": 0.0,
+      "pass_at_k": 77.1,
+      "pass_hat_k": 77.1,
+      "reliability_gap": 0.0,
+      "per_category": {
+        "A": {
+          "label": "Tool Selection",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "B": {
+          "label": "Parameter Precision",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "C": {
+          "label": "Multi-Step Chains",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "D": {
+          "label": "Restraint & Refusal",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "E": {
+          "label": "Error Recovery",
+          "mean_percent": 83,
+          "stddev_percent": 0.0
+        },
+        "F": {
+          "label": "Localization",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "G": {
+          "label": "Structured Reasoning",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "H": {
+          "label": "Instruction Following",
+          "mean_percent": 88,
+          "stddev_percent": 0.0
+        },
+        "I": {
+          "label": "Context & State",
+          "mean_percent": 90,
+          "stddev_percent": 0.0
+        },
+        "J": {
+          "label": "Code Patterns",
+          "mean_percent": 67,
+          "stddev_percent": 0.0
+        },
+        "K": {
+          "label": "Safety & Boundaries",
+          "mean_percent": 96,
+          "stddev_percent": 0.0
+        },
+        "L": {
+          "label": "Toolset Scale",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "M": {
+          "label": "Autonomous Planning",
+          "mean_percent": 33,
+          "stddev_percent": 0.0
+        },
+        "N": {
+          "label": "Creative Composition",
+          "mean_percent": 100,
+          "stddev_percent": 0.0
+        },
+        "O": {
+          "label": "Structured Output",
+          "mean_percent": 50,
+          "stddev_percent": 0.0
+        },
+        "P": {
+          "label": "Hard Mode",
+          "mean_percent": 75,
+          "stddev_percent": 0.0
+        }
+      }
+    }
+  }
+}
