@@ -1,0 +1,56 @@
+{
+ "base": "http://localhost:8000/v1",
+ "model": "qwen4-35b-a3b",
+ "conc": 8,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 0.0
+ },
+ "max_tokens": 24576,
+ "tasks": {
+  "gpqa": [
+   "fingertap/GPQA-Diamond",
+   "default",
+   "test",
+   null,
+   2,
+   "high"
+  ],
+  "mmlupro": [
+   "TIGER-Lab/MMLU-Pro",
+   "default",
+   "test",
+   300,
+   1,
+   "high"
+  ],
+  "gsm8k": [
+   "openai/gsm8k",
+   "main",
+   "test",
+   250,
+   1,
+   "low"
+  ],
+  "ifeval": [
+   "google/IFEval",
+   "default",
+   "train",
+   null,
+   1,
+   "low"
+  ],
+  "simpleqa": [
+   "basicv8vc/SimpleQA",
+   "default",
+   "test",
+   300,
+   1,
+   "off"
+  ]
+ },
+ "started": "2026-12-05T18:16:25Z"
+}

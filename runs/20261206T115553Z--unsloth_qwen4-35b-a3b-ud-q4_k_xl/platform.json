@@ -1,0 +1,139 @@
+{
+  "hostname_class": "NVIDIA DGX Spark",
+  "gpu": "NVIDIA GB10, 580.178.04, [N/A], 12.1",
+  "driver": "580.178.04",
+  "cuda": "13.0",
+  "cpu_arch": "aarch64",
+  "cpu_model": "Model name:                              Cortex-A725\nModel name:                              Cortex-X925",
+  "memory": "total        used        free      shared  buff/cache   available\nMem:           121Gi       3.5Gi        83Gi        66Mi        35Gi       118Gi\nSwap:             0B          0B          0B",
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-1018-nvidia",
+  "docker": "29.9.1",
+  "python": "3.14.4",
+  "sparkrun_version": "0.4.1",
+  "harness_commit": "291f18a9b507218342077c38169c1d68de70466c-dirty",
+  "config": {
+    "harness_version": 2,
+    "target": {
+      "solo": true,
+      "cluster": null,
+      "health_timeout_s": 10
+    },
+    "preflight": {
+      "keep_containers": [
+        "caddy",
+        "bifrost",
+        "dockhand",
+        "dockhand-postgres"
+      ],
+      "systemd_units": [
+        "dgx-model-stacks.service"
+      ],
+      "proxy_unit": "sparkrun-proxy.service"
+    },
+    "performance": {
+      "framework": "llama-benchy",
+      "bench_args": {
+        "pp": [
+          2048
+        ],
+        "tg": [
+          128
+        ],
+        "depth": [
+          65536,
+          259840
+        ],
+        "concurrency": [
+          1,
+          2,
+          4
+        ],
+        "runs": 3,
+        "prefix_caching": true
+      },
+      "timeout_s": 14400
+    },
+    "tools": {
+      "framework": "tool-eval-bench",
+      "bench_args": {
+        "ref": "v2.8.0",
+        "trials": 3,
+        "hardmode": true,
+        "temperature": 0.0
+      },
+      "timeout_s": 21600
+    },
+    "resources": {
+      "interval_s": 10,
+      "baseline_samples": 3
+    },
+    "smoke": false
+  },
+  "run_id": "20261206T115553Z--unsloth_qwen4-35b-a3b-ud-q4_k_xl",
+  "framework_versions": {
+    "tool-eval-bench": "2.8.0",
+    "llama-benchy": "0.4.0"
+  },
+  "preflight": {
+    "sparkrun_workloads": [],
+    "systemd_units": [],
+    "containers": [],
+    "errors": []
+  },
+  "proxy": {
+    "unit": "sparkrun-proxy.service",
+    "was_active": false,
+    "stopped_at": null,
+    "started_at": null,
+    "stop_result": null,
+    "start_result": null,
+    "active_after_restart": null
+  },
+  "container": {
+    "container_image": "ghcr.io/ggml-org/llama.cpp@sha256:8ecbe719ef08bfbc33b5588b3af8a024c60b00dd2657c19af3625f0cd1afd069",
+    "container_image_sha": "sha256:8ecbe719ef08bfbc33b5588b3af8a024c60b00dd2657c19af3625f0cd1afd069",
+    "container_image_sha_pinned": true,
+    "host_list": [
+      "localhost"
+    ]
+  },
+  "perf_metadata": {
+    "framework": "llama-benchy",
+    "profile": null,
+    "bench_args": {
+      "pp": [
+        2048
+      ],
+      "depth": [
+        65536,
+        259840
+      ],
+      "prefix_caching": true,
+      "tg": [
+        128
+      ],
+      "concurrency": [
+        1,
+        2,
+        4
+      ],
+      "runs": 3,
+      "served_model_name": "qwen4-35b-a3b-gguf-q4_k_xl"
+    }
+  },
+  "tools_metadata": {
+    "framework": "tool-eval-bench",
+    "profile": null,
+    "bench_args": {
+      "ref": "v2.8.0",
+      "parallel": 1,
+      "timeout": 120,
+      "max_turns": 8,
+      "temperature": 0.0,
+      "trials": 3,
+      "hardmode": true
+    }
+  },
+  "server_stopped": true
+}
