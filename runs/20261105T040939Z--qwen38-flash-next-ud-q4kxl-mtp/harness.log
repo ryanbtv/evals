@@ -1,0 +1,93 @@
+[2026-11-05T04:09:39+00:00] [setup] run 20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp recipe=~/sparkrun-recipes/hq/qwen38-flash-next-ud-q4kxl-mtp.yml smoke=False dry_run=False
+[2026-11-05T04:09:39+00:00] [preflight] stopped sparkrun-proxy.service at 2026-11-05T04:09:39+00:00: ok (inactive=True)
+[2026-11-05T04:09:39+00:00] [preflight] stopping sparkrun workload sparkrun_449fefd4205c55d0_e251eba9ad62 (~/sparkrun-recipes/hq/qwen38-flash-next-ud-q4kxl-mtp.yml) on localhost
+[2026-11-05T04:09:46+00:00] [preflight] resource sampler started (10.0s) -> resources.jsonl
+[2026-11-05T04:09:46+00:00] [performance] benchmark llama-benchy skip_run=False args={"pp": [2048], "tg": [128], "depth": [65536, 259840], "concurrency": [1, 2, 4], "runs": 3, "prefix_caching": true}
+[2026-11-05T04:09:47+00:00] [performance] banner: ============================================================
+[2026-11-05T04:09:47+00:00] [performance] banner: sparkrun v0.4.1 — benchmark
+[2026-11-05T04:09:47+00:00] [performance] banner: ============================================================
+[2026-11-05T04:09:47+00:00] [performance] banner: Recipe:                ~/sparkrun-recipes/hq/qwen38-flash-next-ud-q4kxl-mtp.yml
+[2026-11-05T04:09:47+00:00] [performance] banner: Model:                 /srv/llm/hf-cache/hub
+[2026-11-05T04:09:47+00:00] [performance] banner: Served as:             qwen3.8-flash-next-ud-q4kxl
+[2026-11-05T04:09:47+00:00] [performance] banner: Runtime:               llama-cpp
+[2026-11-05T04:09:47+00:00] [performance] banner: Declared image:        dgx-stacks/llama-cpp-qwen4exp-mtp:6fcaa16f4b36
+[2026-11-05T04:09:47+00:00] [performance] banner: Benchmark Framework:   llama-benchy
+[2026-11-05T04:09:47+00:00] [performance] banner: Hosts:                 localhost
+[2026-11-05T04:09:47+00:00] [performance] banner: Mode:                  solo
+[2026-11-05T04:09:47+00:00] [performance] banner: 
+[2026-11-05T04:09:47+00:00] [performance] banner: Benchmark args:
+[2026-11-05T04:09:47+00:00] [performance] banner:   pp:                                 [2048]
+[2026-11-05T04:09:47+00:00] [performance] banner:   depth:                              [65536, 259840]
+[2026-11-05T04:09:47+00:00] [performance] banner:   prefix_caching:                     True
+[2026-11-05T04:09:47+00:00] [performance] banner:   tg:                                 [128]
+[2026-11-05T04:09:47+00:00] [performance] banner:   concurrency:                        [1, 2, 4]
+[2026-11-05T04:09:47+00:00] [performance] banner:   runs:                               3
+[2026-11-05T04:09:47+00:00] [performance] banner:   served_model_name:                  qwen3.8-flash-next-ud-q4kxl
+[2026-11-05T04:09:47+00:00] [performance] banner: ============================================================
+[2026-11-05T04:09:47+00:00] [performance] banner: 
+[2026-11-05T04:09:47+00:00] [performance] info: Benchmark ID:          bench_869e4ca5968d
+[2026-11-05T04:09:47+00:00] [performance] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_869e4ca5968d
+[2026-11-05T04:09:47+00:00] [performance] info: 
+[2026-11-05T04:09:49+00:00] [performance] info: Pinned llama-benchy version: 0.4.0
+[2026-11-05T04:09:55+00:00] [performance] info: 
+[2026-11-05T04:09:55+00:00] [performance] info: Pinned image SHA: sha256:4005d948ec95d7ea69b780aa87d5c2317174997e8abac243a0c2a5adfa3ffdf0
+[2026-11-05T04:11:45+00:00] [performance] info: 
+[2026-11-05T04:11:45+00:00] [performance] schedule_started: qwen38-flash-next-ud-q4kxl-mtp
+[2026-11-05T04:11:45+00:00] [performance] task 0 start: d=65536 c=1
+[2026-11-05T04:21:16+00:00] [performance] task 0 end: success=True 571.0764894788153s
+[2026-11-05T04:21:16+00:00] [performance] task 1 start: d=65536 c=2
+[2026-11-05T04:34:35+00:00] [performance] task 1 end: success=True 799.2330046331044s
+[2026-11-05T04:34:35+00:00] [performance] task 2 start: d=65536 c=4
+[2026-11-05T05:01:05+00:00] [performance] task 2 end: success=True 1589.9567258260213s
+[2026-11-05T05:01:05+00:00] [performance] task 3 start: d=259840 c=1
+[2026-11-05T05:32:19+00:00] [performance] task 3 end: success=True 1873.4408703739755s
+[2026-11-05T05:32:19+00:00] [performance] task 4 start: d=259840 c=2
+[2026-11-05T07:04:27+00:00] [performance] task 4 end: success=True 5528.40669767512s
+[2026-11-05T07:04:27+00:00] [performance] task 5 start: d=259840 c=4
+[2026-11-05T10:58:12+00:00] [performance] task 5 end: success=True 14024.450757076032s
+[2026-11-05T10:58:12+00:00] [performance] schedule_finished: 
+[2026-11-05T10:58:12+00:00] [performance] info: Results saved to: ~/evals/raw-runs/20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp/perf.yaml
+[2026-11-05T10:58:12+00:00] [performance] info: JSON output: ~/evals/raw-runs/20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp/perf.json
+[2026-11-05T10:58:12+00:00] [performance] info: CSV output: ~/evals/raw-runs/20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp/perf.csv
+[2026-11-05T10:58:13+00:00] [performance] phase performance: ok in 24506.6s 
+[2026-11-05T10:58:13+00:00] [tools] benchmark tool-eval-bench skip_run=True args={"ref": "v2.8.0", "trials": 3, "hardmode": true, "temperature": 0.0}
+[2026-11-05T10:58:13+00:00] [tools] banner: ============================================================
+[2026-11-05T10:58:13+00:00] [tools] banner: sparkrun v0.4.1 — benchmark
+[2026-11-05T10:58:13+00:00] [tools] banner: ============================================================
+[2026-11-05T10:58:13+00:00] [tools] banner: Recipe:                ~/sparkrun-recipes/hq/qwen38-flash-next-ud-q4kxl-mtp.yml
+[2026-11-05T10:58:13+00:00] [tools] banner: Model:                 /srv/llm/hf-cache/hub
+[2026-11-05T10:58:13+00:00] [tools] banner: Served as:             qwen3.8-flash-next-ud-q4kxl
+[2026-11-05T10:58:13+00:00] [tools] banner: Runtime:               llama-cpp
+[2026-11-05T10:58:13+00:00] [tools] banner: Declared image:        dgx-stacks/llama-cpp-qwen4exp-mtp:6fcaa16f4b36
+[2026-11-05T10:58:13+00:00] [tools] banner: Benchmark Framework:   tool-eval-bench
+[2026-11-05T10:58:13+00:00] [tools] banner: Hosts:                 localhost
+[2026-11-05T10:58:13+00:00] [tools] banner: Mode:                  solo
+[2026-11-05T10:58:13+00:00] [tools] banner: 
+[2026-11-05T10:58:13+00:00] [tools] banner: Benchmark args:
+[2026-11-05T10:58:13+00:00] [tools] banner:   ref:                                v2.8.0
+[2026-11-05T10:58:13+00:00] [tools] banner:   parallel:                           1
+[2026-11-05T10:58:13+00:00] [tools] banner:   timeout:                            120
+[2026-11-05T10:58:13+00:00] [tools] banner:   max_turns:                          8
+[2026-11-05T10:58:13+00:00] [tools] banner:   temperature:                        0.0
+[2026-11-05T10:58:13+00:00] [tools] banner:   trials:                             3
+[2026-11-05T10:58:13+00:00] [tools] banner:   hardmode:                           True
+[2026-11-05T10:58:13+00:00] [tools] banner: ============================================================
+[2026-11-05T10:58:13+00:00] [tools] banner: 
+[2026-11-05T10:58:13+00:00] [tools] info: Benchmark ID:          bench_033b38ed85c7
+[2026-11-05T10:58:13+00:00] [tools] info: State directory:       ~/.cache/sparkrun/benchmarks/bench_033b38ed85c7
+[2026-11-05T10:58:13+00:00] [tools] info: 
+[2026-11-05T10:58:13+00:00] [tools] info: 
+[2026-11-05T10:58:13+00:00] [tools] schedule_started: qwen38-flash-next-ud-q4kxl-mtp
+[2026-11-05T10:58:13+00:00] [tools] task 0 start: tool evaluation suite
+[2026-11-05T12:59:18+00:00] [tools] task 0 end: success=True 7265.3772887631785s
+[2026-11-05T12:59:18+00:00] [tools] schedule_finished: 
+[2026-11-05T12:59:19+00:00] [tools] info: Results saved to: ~/evals/raw-runs/20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp/tools.yaml
+[2026-11-05T12:59:19+00:00] [tools] info: JSON output: ~/evals/raw-runs/20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp/tools.json
+[2026-11-05T12:59:19+00:00] [tools] info: CSV output: ~/evals/raw-runs/20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp/tools.csv
+[2026-11-05T12:59:19+00:00] [tools] phase tools: ok in 7266.8s 
+[2026-11-05T12:59:19+00:00] [tools] saved server logs of sparkrun_449fefd4205c55d0_bc7537fe4d6a_solo
+[2026-11-05T12:59:19+00:00] [teardown] stopping inference via sparkrun.api.stop({'workload_id': 'sparkrun_449fefd4205c55d0_bc7537fe4d6a'})
+[2026-11-05T12:59:22+00:00] [teardown] stop result: StopResult(workload_id='sparkrun_449fefd4205c55d0_bc7537fe4d6a', hosts_targeted=('localhost',), containers_removed=1, errors=(), hosts_failed=(), dry_run=False)
+[2026-11-05T12:59:22+00:00] [teardown] started sparkrun-proxy.service at 2026-11-05T12:59:22+00:00: ok (active=True)
+[2026-11-05T12:59:24+00:00] [teardown] published sanitized copy to ~/evals/runs/20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp (skipped binaries: ['data/benchmarks.sqlite'])
+[2026-11-05T12:59:24+00:00] [teardown] done

@@ -16,7 +16,7 @@ defaults:
   max_num_seqs: 8
   pipeline_parallel: 1
   served_model_name: Qwen3.8-Flash-Next-125B-A5B-INT4-fast-upstream
-  model_revision: b880593bcec1877c57d8e62415b47858222f21fd
+  model_revision: 8b145d7f6505f71521a73646c268e51f6af532e4
   block_size: 1632
   kv_cache_dtype: auto
   kv_cache_bytes: 20g

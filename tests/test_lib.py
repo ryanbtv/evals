@@ -182,6 +182,12 @@ class TestSanitize(unittest.TestCase):
         self.assertIn("~/x", s)
         self.assertIn("8.8.8.8", s)
 
+    def test_sanitize_strips_ansi_before_matching(self):
+        s = lib.sanitize_text("client\x1b[2m=\x1b[0m10.1.40.26:57667 \x1b[0mdgx01.ff.lan")
+        self.assertNotIn("10.1.40.26", s)
+        self.assertNotIn("ff.lan", s)
+        self.assertNotIn("\x1b", s)
+
 
 class TestResources(unittest.TestCase):
     GB = 1024 ** 3
@@ -303,6 +309,12 @@ class TestDisplayModel(unittest.TestCase):
         self.assertEqual(lib.display_model({"defaults": {"served_model_name": "q"}}, "stem"), "q")
         self.assertEqual(lib.display_model({}, "stem"), "stem")
         self.assertEqual(lib.display_model(None, "stem"), "stem")
+
+    def test_local_path_uses_metadata_model_id(self):
+        doc = {"model": "/models/x.gguf", "metadata": {"model_id": "unsloth/X-GGUF:UD-Q4_K_XL"},
+               "defaults": {"served_model_name": "x"}}
+        self.assertEqual(lib.display_model(doc, "stem"), "unsloth/X-GGUF:UD-Q4_K_XL")
+        self.assertEqual(lib.display_model({"model": "/models/x.gguf", "defaults": {"served_model_name": "x"}}, "stem"), "x")
 
 
 if __name__ == "__main__":

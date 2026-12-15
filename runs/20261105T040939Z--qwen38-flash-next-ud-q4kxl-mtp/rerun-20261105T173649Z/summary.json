@@ -1,0 +1,159 @@
+{
+  "run_id": "20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp/rerun-20261105T173649Z",
+  "model": "unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL",
+  "served_model_name": "qwen3.8-flash-next-ud-q4kxl",
+  "recipe_name": "qwen38-flash-next-ud-q4kxl-mtp.yml",
+  "smoke": false,
+  "dry_run": false,
+  "phases": {
+    "performance": {
+      "status": "ok",
+      "started_at": "2026-11-05T17:36:53+00:00",
+      "error": null,
+      "duration_s": 17187.9,
+      "ended_at": "2026-11-05T22:23:21+00:00"
+    }
+  },
+  "container_image": "dgx-stacks/llama-cpp-qwen4exp-mtp:6fcaa16f4b36",
+  "sparkrun_version": "0.4.1",
+  "harness_commit": "291f18a9b507218342077c38169c1d68de70466c-dirty",
+  "server_reuse": {
+    "launches": 1,
+    "skip_run_calls": 0,
+    "skip_run_ok": 0
+  },
+  "resources": {
+    "config": {
+      "runtime": "llama-cpp",
+      "container": "dgx-stacks/llama-cpp-qwen4exp-mtp:6fcaa16f4b36"
+    },
+    "server": {
+      "preemptions": 0,
+      "retractions": 0
+    },
+    "memory": {
+      "mem_total_gib": 121.7,
+      "samples": 1706,
+      "baseline_used_gib": 3.6,
+      "loaded_used_gib": 107.8,
+      "model_footprint_gib": 104.2,
+      "peak_used_gib": 119.5,
+      "min_available_gib": 2.2,
+      "phases": {
+        "baseline": {
+          "peak_used_gib": 3.6,
+          "min_available_gib": 118.1,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 7.05,
+          "temp_max_c": 62.0,
+          "samples": 3
+        },
+        "preflight": {
+          "peak_used_gib": 3.6,
+          "min_available_gib": 118.1,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 5.92,
+          "temp_max_c": 61.0,
+          "samples": 1
+        },
+        "performance": {
+          "peak_used_gib": 119.5,
+          "min_available_gib": 2.2,
+          "container_peak_gib": 57.4,
+          "gpu_util_mean_pct": 89.5,
+          "power_max_w": 79.79,
+          "temp_max_c": 82.0,
+          "samples": 1701
+        },
+        "after-stop": {
+          "peak_used_gib": 3.8,
+          "min_available_gib": 117.9,
+          "container_peak_gib": null,
+          "gpu_util_mean_pct": 0.0,
+          "power_max_w": 13.98,
+          "temp_max_c": 61.0,
+          "samples": 1
+        }
+      }
+    }
+  },
+  "perf_grid": [
+    {
+      "depth": 259840,
+      "concurrency": 1,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 199.56235738605537,
+      "pp_req_tok_s": 199.56235738605537,
+      "tg_tok_s": 9.011145087215974,
+      "tg_req_tok_s": 9.011145087215974,
+      "ttfr_ms": 10267.63873663731,
+      "e2e_ttft_ms": 10267.63873663731
+    },
+    {
+      "depth": 259840,
+      "concurrency": 2,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 194.2439785540922,
+      "pp_req_tok_s": 98.6500092651382,
+      "tg_tok_s": 10.290140058130765,
+      "tg_req_tok_s": 5.402013547700125,
+      "ttfr_ms": 21608.59278969777,
+      "e2e_ttft_ms": 21608.59278969777
+    },
+    {
+      "depth": 259840,
+      "concurrency": 4,
+      "status": "ok",
+      "ok": true,
+      "ctx_only": false,
+      "pp_tok_s": 165.2684449340159,
+      "pp_req_tok_s": 49.71173472401733,
+      "tg_tok_s": 7.678492859161978,
+      "tg_req_tok_s": 2.5318089324653723,
+      "ttfr_ms": 42634.41925263032,
+      "e2e_ttft_ms": 42634.41925263032
+    }
+  ],
+  "perf_overview": {
+    "columns": [
+      "c1",
+      "c2",
+      "c4"
+    ],
+    "rows": [
+      {
+        "metric": "Aggregate decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "9.0",
+          "c2": "10.3",
+          "c4": "7.7"
+        }
+      },
+      {
+        "metric": "Per-request decode tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "9.0",
+          "c2": "5.4",
+          "c4": "2.5"
+        }
+      },
+      {
+        "metric": "Prefill tok/s",
+        "depth": 259840,
+        "values": {
+          "c1": "200",
+          "c2": "194",
+          "c4": "165"
+        }
+      }
+    ]
+  }
+}

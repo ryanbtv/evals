@@ -37,9 +37,13 @@ def slugify(text: str) -> str:
 
 
 def display_model(recipe_doc: dict | None, fallback: str = "") -> str:
-    """Reported model name: the recipe's `model` (HF repo id), else served_model_name, else fallback."""
+    """Reported model name: the recipe's `model` (HF repo id; metadata.model_id when it is a local path), else served_model_name, else fallback."""
     doc = recipe_doc or {}
-    return str(doc.get("model") or (doc.get("defaults") or {}).get("served_model_name") or fallback)
+    model = str(doc.get("model") or "")
+    if model.startswith("/"):
+        # A local path says nothing about the weights; prefer the declared id.
+        model = str((doc.get("metadata") or {}).get("model_id") or "")
+    return str(model or (doc.get("defaults") or {}).get("served_model_name") or fallback)
 
 
 # ---------------------------------------------------------------- llama-benchy
@@ -313,6 +317,7 @@ def leaderboard(summaries: list[dict]) -> str:
 _PRIVATE_IP = re.compile(
     r"\b(?:10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2}"
     r"|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])(?:\.\d{1,3}){2}|169\.254(?:\.\d{1,3}){2})\b")
+_ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 _HOSTS = re.compile(r"\b[\w-]+(?:\.[\w-]+)*\.(?:ff\.lan|ryanb\.tv)\b|\bryanb\.tv\b", re.I)
 _SSH_PATH = re.compile(r"(?:~|/home/[\w.-]+|/Users/[\w.-]+|/root)?/\.ssh/[^\s\"',;)]*")
 _TOKENS = [
@@ -329,6 +334,8 @@ _KV_SECRET = re.compile(
 
 
 def sanitize_text(text: str) -> str:
+    # Strip terminal colour codes first: "\x1b[0m10.1.2.3" has no word boundary before the IP.
+    text = _ANSI.sub("", text)
     text = _SSH_PATH.sub("<redacted-ssh-path>", text)
     text = text.replace("/home/ryanb", "~")
     text = _HOSTS.sub("<redacted-host>", text)

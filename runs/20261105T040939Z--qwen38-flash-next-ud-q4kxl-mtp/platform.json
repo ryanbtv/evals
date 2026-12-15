@@ -1,0 +1,147 @@
+{
+  "hostname_class": "NVIDIA DGX Spark",
+  "gpu": "NVIDIA GB10, 580.178.04, [N/A], 12.1",
+  "driver": "580.178.04",
+  "cuda": "13.0",
+  "cpu_arch": "aarch64",
+  "cpu_model": "Model name:                              Cortex-A725\nModel name:                              Cortex-X925",
+  "memory": "total        used        free      shared  buff/cache   available\nMem:           121Gi        99Gi       1.0Gi       834Mi        23Gi        22Gi\nSwap:             0B          0B          0B",
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-1018-nvidia",
+  "docker": "29.9.1",
+  "python": "3.14.4",
+  "sparkrun_version": "0.4.1",
+  "harness_commit": "291f18a9b507218342077c38169c1d68de70466c-dirty",
+  "config": {
+    "harness_version": 2,
+    "target": {
+      "solo": true,
+      "cluster": null,
+      "health_timeout_s": 10
+    },
+    "preflight": {
+      "keep_containers": [
+        "caddy",
+        "bifrost",
+        "dockhand",
+        "dockhand-postgres"
+      ],
+      "systemd_units": [
+        "dgx-model-stacks.service"
+      ],
+      "proxy_unit": "sparkrun-proxy.service"
+    },
+    "performance": {
+      "framework": "llama-benchy",
+      "bench_args": {
+        "pp": [
+          2048
+        ],
+        "tg": [
+          128
+        ],
+        "depth": [
+          65536,
+          259840
+        ],
+        "concurrency": [
+          1,
+          2,
+          4
+        ],
+        "runs": 3,
+        "prefix_caching": true
+      },
+      "timeout_s": 14400
+    },
+    "tools": {
+      "framework": "tool-eval-bench",
+      "bench_args": {
+        "ref": "v2.8.0",
+        "trials": 3,
+        "hardmode": true,
+        "temperature": 0.0
+      },
+      "timeout_s": 21600
+    },
+    "resources": {
+      "interval_s": 10,
+      "baseline_samples": 3
+    },
+    "smoke": false
+  },
+  "run_id": "20261105T040939Z--qwen38-flash-next-ud-q4kxl-mtp",
+  "framework_versions": {
+    "tool-eval-bench": "2.8.0",
+    "llama-benchy": "0.4.0"
+  },
+  "preflight": {
+    "sparkrun_workloads": [
+      {
+        "workload_id": "sparkrun_449fefd4205c55d0_e251eba9ad62",
+        "recipe": "~/sparkrun-recipes/hq/qwen38-flash-next-ud-q4kxl-mtp.yml",
+        "host": "localhost",
+        "containers_removed": 1,
+        "errors": []
+      }
+    ],
+    "systemd_units": [],
+    "containers": [],
+    "errors": []
+  },
+  "proxy": {
+    "unit": "sparkrun-proxy.service",
+    "was_active": true,
+    "stopped_at": "2026-11-05T04:09:39+00:00",
+    "started_at": "2026-11-05T12:59:22+00:00",
+    "stop_result": "ok",
+    "start_result": "ok",
+    "active_after_restart": true
+  },
+  "container": {
+    "container_image": "dgx-stacks/llama-cpp-qwen4exp-mtp:6fcaa16f4b36",
+    "container_image_sha": "sha256:4005d948ec95d7ea69b780aa87d5c2317174997e8abac243a0c2a5adfa3ffdf0",
+    "container_image_sha_pinned": true,
+    "host_list": [
+      "localhost"
+    ]
+  },
+  "perf_metadata": {
+    "framework": "llama-benchy",
+    "profile": null,
+    "bench_args": {
+      "pp": [
+        2048
+      ],
+      "depth": [
+        65536,
+        259840
+      ],
+      "prefix_caching": true,
+      "tg": [
+        128
+      ],
+      "concurrency": [
+        1,
+        2,
+        4
+      ],
+      "runs": 3,
+      "served_model_name": "qwen3.8-flash-next-ud-q4kxl"
+    }
+  },
+  "tools_metadata": {
+    "framework": "tool-eval-bench",
+    "profile": null,
+    "bench_args": {
+      "ref": "v2.8.0",
+      "parallel": 1,
+      "timeout": 120,
+      "max_turns": 8,
+      "temperature": 0.0,
+      "trials": 3,
+      "hardmode": true
+    }
+  },
+  "server_stopped": true
+}
