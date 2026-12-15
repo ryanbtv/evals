@@ -1,0 +1,44 @@
+# Managed by hq Ansible: ubuntu-gb10/sparkrun recipes
+recipe_version: "2"
+description: >-
+  Unsloth Dynamic v3.1 GGUF UD-Q4_K_XL of Qwen3.8-Flash-Next (arch qwen4exp,
+  125B total / 6B active) with the shared Q8_0 MTP head, on llama-server from
+  danielhanchen/llama.cpp qwen4exp/mtp at 6fcaa16f4b360649933a54d1f91ad40ed35c0e11.
+  Moved from the dgx01-stacks compose catalog on 2026-11-05 so sparkrun-proxy
+  discovers it. Flags are the measured compose flags, unchanged.
+# An absolute model path makes sparkrun skip download and distribution and
+# identity-mount the directory. The whole hub directory is mounted: snapshot
+# files link to the repo's blobs/, which link again into the shared
+# hub/blobs/. The weights are the ones dgx01-stacks fetched at revision
+# d96201194f103c906994f283f504209dc8d2a10c into /srv/llm/hf-cache.
+model: /srv/llm/hf-cache/hub
+runtime: llama-cpp
+# Built on dgx01 by dgx01-stacks (image_build context llama-cpp-qwen4exp-mtp).
+container: dgx-stacks/llama-cpp-qwen4exp-mtp:6fcaa16f4b36
+min_sparkrun_version: "0.4.1"
+max_nodes: 1
+defaults:
+  host: 0.0.0.0
+  port: 8080
+  # The litellm model_name of the former catalog entry. The alias
+  # qwen3.8-flash-next comes from proxy.yaml aliases.
+  served_model_name: qwen3.8-flash-next-ud-q4kxl
+  # llama.cpp splits ctx_size evenly across slots: 4 x 262144 keeps the full
+  # 262144 window (259840 bench depth + pp/tg) in every slot.
+  ctx_size: 1048576
+  parallel: 4
+metadata:
+  # Reported model name; `model` is a local hub path.
+  model_id: unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL
+  hf_revision: d96201194f103c906994f283f504209dc8d2a10c
+  memory_gib: 107
+# The GGUF repo ships no HF tokenizer files; llama-benchy tokenizes locally with
+# the base model's tokenizer (same Qwen3_5Tokenizer, vocab 248077).
+benchmark:
+  tokenizer: <redacted>
+# The image's entrypoint is llama-server; sparkrun starts the container with
+# sleep infinity and then execs the command, so the entrypoint is cleared.
+executor_config:
+  entrypoint: ""
+command: |
+  llama-server --model {model}/models--unsloth--Qwen3.8-Flash-Next-GGUF/snapshots/d96201194f103c906994f283f504209dc8d2a10c/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf --model-draft {model}/models--unsloth--Qwen3.8-Flash-Next-GGUF/snapshots/d96201194f103c906994f283f504209dc8d2a10c/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf --alias {served_model_name} --host {host} --port {port} --spec-type draft-mtp --spec-draft-n-max 2 -ngl 99 --spec-draft-ngl 99 --fit off -ot 'per_layer_token_embd\.weight=CPU' --lazy-mode on --load-mode mmap -c {ctx_size} --parallel {parallel} -ctk q8_0 -ctv q8_0 -fa on --jinja --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 --metrics --cache-ram 4096
