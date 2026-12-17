@@ -8,6 +8,10 @@ Every model runs the same fixed schedule, so results compare directly.
 
 - [Four models build the same iPad wall dashboard](case-studies/dash-ipad.md) — a review of the apps, simulator results and signed releases. This is separate from the fixed-schedule inference leaderboard.
 
+## Tried, not adopted
+
+- [Ferrite: Qwen4-35B-A3B NVFP4 on DGX Spark](failed/2026-12-17-ferrite-qwen4-nvfp4.md) — faster single-stream decode, but repeated tool calls and long waits after small prompt edits. Includes a reproducer and retest criteria.
+
 ## Layout
 
 ```
@@ -18,6 +22,7 @@ bench/config.yaml   all benchmark parameters (committed; identical for every mod
 recipes/<slug>/     canonical sparkrun recipes per model: <slug>.yml, its mods/, benchmark specs
 tests/              offline unit tests (stdlib unittest)
 scripts/sync.sh     deploy the harness to the Spark / pull sanitized results back
+failed/             experiments not adopted, separate from the leaderboard
 runs/<UTC>--<slug>/ sanitized published results, one directory per run
 leaderboard.md      index regenerated from runs/*/summary.json after each real run
 raw-runs/           unsanitized local results (gitignored, stays on the Spark)
