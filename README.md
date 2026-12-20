@@ -10,6 +10,7 @@ Every model runs the same fixed schedule, so results compare directly.
 
 ## Tried, not adopted
 
+- [NVIDIA SoloSpec: Qwen3.8-27B NVFP4 on DGX Spark](failed/2026-12-19-solospec-qwen38-27b-nvfp4.md) — two-pass SoloSpec improved coding throughput 4.59× over the same 27B target, but Qwen4 with DFlash2 remained faster and supported concurrent requests, prefix reuse and constrained output.
 - [Ferrite: Qwen4-35B-A3B NVFP4 on DGX Spark](failed/2026-12-17-ferrite-qwen4-nvfp4.md) — faster single-stream decode, but repeated tool calls and long waits after small prompt edits. Includes a reproducer and retest criteria.
 
 ## Layout
