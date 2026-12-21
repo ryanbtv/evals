@@ -4,8 +4,9 @@ A reproducible benchmark harness for local LLM inference on an NVIDIA DGX Spark,
 built on [sparkrun](https://github.com/spark-arena/sparkrun)'s Python benchmark API.
 Every model runs the same fixed schedule, so results compare directly.
 
-## Application case studies
+## Case studies
 
+- [Muse Glimmer 1.5 Dense with DFlash2 on DGX Spark](case-studies/glimmer-15-dense/README.md) — comparison with Qwen4 at a 262,144-token Glimmer limit, a separate 512,000-token incremental retrieval test, and the [pinned vLLM recipe](recipes/glimmer-15-dense/README.md). The warm-cache tests are not leaderboard runs.
 - [Four models build the same iPad wall dashboard](case-studies/dash-ipad.md) — a review of the apps, simulator results and signed releases. This is separate from the fixed-schedule inference leaderboard.
 
 ## Tried, not adopted
