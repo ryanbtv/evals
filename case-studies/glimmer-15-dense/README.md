@@ -2,7 +2,9 @@
 
 **December 20, 2026.** Glimmer earned full credit in all three trials on **87 of 96** matched tool scenarios, versus **67 of 96** for Qwen4. The tradeoff was speed: the same 83 streaming requests took 1,025 seconds on Glimmer and 429 seconds on Qwen4.
 
-We ran the comparison with a **262,144-token Glimmer limit**. We then changed only the server's context limit to **512,000** and tested incremental retrieval. We did not repeat the quality suite at 512,000. The long-context tests used paced cache preparation, so this is **not a fixed-schedule leaderboard entry**.
+We ran the comparison with a **262,144-token Glimmer limit**. We then changed only the server's context limit to **512,000** and tested incremental retrieval. We did not repeat the quality suite on that configuration. The long-context tests used paced cache preparation, so this is **not a fixed-schedule leaderboard entry**.
+
+**December 21 follow-up:** [512K tuning and qualification](qualification.md) covers cold prefill, cached decode, FlashInfer with FP8 and BF16 KV, the repeated tool and speed suites, and the enclosure and memory-reservation trials. The 512K FlashInfer results are separate from the comparison below.
 
 - [Pinned Glimmer recipe and overlay checksums](../../recipes/glimmer-15-dense/README.md)
 - [Qwen4 forum-fast reference](../../recipes/staged-forum-fast/qwen4-35b-a3b-nvfp4-forum-fast.yaml) — NVFP4, DFlash2, 512,000-token limit, December 19–20 measurements

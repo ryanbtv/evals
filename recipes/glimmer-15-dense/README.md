@@ -2,7 +2,7 @@
 
 This is a **direct vLLM container recipe**, not a YAML input to `bench/run`.
 See the [case study](../../case-studies/glimmer-15-dense/README.md) for measured results and thermal stops.
-The 512,000-token profile changes only `--max-model-len` from the 262,144-token benchmark profile.
+The original 512,000-token profile changes only `--max-model-len` from the 262,144-token benchmark profile. See [the follow-up variants](#512k-qualification-variants) for the later tests.
 
 ## Artifacts
 
@@ -69,3 +69,26 @@ Check `GET http://127.0.0.1:30000/v1/models` for `max_model_len`.
 After generation, check `/metrics` for nonzero `vllm:spec_decode_num_accepted_tokens_total`.
 The runtime calls the method `dflash`; the assistant architecture is `DFlash2DraftModel`.
 The template accepts `low`, `medium`, `high` and `xhigh`, not `none`. Allow output space for reasoning.
+
+## 512K qualification variants
+
+For the [December 21 study](../../case-studies/glimmer-15-dense/qualification.md), keep `CTX=512000`, the same image, weights, overlays and low reasoning effort. Replace the corresponding arguments above; do not append duplicate flags. Give each variant a distinct `VLLM_CACHE_ROOT` under the writable mount. The settings below describe experiments, not changes to the baseline or recommendations to raise thermal limits.
+
+| Data label | `--attention-backend` | `--kv-cache-dtype` | Draft tokens | Adaptive verification | `--max-num-batched-tokens` | `--gpu-memory-utilization` |
+|---|---|---|---:|---|---:|---:|
+| `base` | Auto → `TRITON_ATTN` | `fp8` | 15 | true | 2048 | 0.68 |
+| `b4096` | `TRITON_ATTN` | `fp8` | 15 | true | 4096 | 0.68 |
+| `fixed15` | `TRITON_ATTN` | `fp8` | 15 | false | 2048 | 0.68 |
+| `flash15` / `flash8` / `flash12` | `FLASHINFER` | `fp8` | 15 / 8 / 12 | false | 2048 | 0.68 |
+| `bf16` | `FLASHINFER` | `bfloat16` | 12 | false | 2048 | 0.68 |
+| `bf16_reduced` | `FLASHINFER` | `bfloat16` | 12 | false | 2048 | 0.42 |
+
+For example, these are the replacement arguments for `bf16_reduced`:
+
+```bash
+--attention-backend FLASHINFER \
+--kv-cache-dtype bfloat16 --gpu-memory-utilization 0.42 \
+--speculative-config '{"method":"dflash","model":"/models/NVFP4-assistant","num_speculative_tokens":12,"enable_adaptive_verification":false}'
+```
+
+The target and assistant weights remain NVFP4. The assistant inherits the KV dtype. Confirm the backend for **all 52 target layers** and the resolved KV dtype in the startup log. The BF16 run used FlashAttention on the five draft layers. In this vLLM build, FlashInfer on SM121 does not support the query-length mismatch needed for adaptive verification. Turning off FlashInfer autotuning is separate from selecting the attention backend.
