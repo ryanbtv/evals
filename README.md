@@ -6,7 +6,7 @@ Every model runs the same fixed schedule, so results compare directly.
 
 ## Case studies
 
-- [Muse Glimmer 1.5 Dense with DFlash2 on DGX Spark](case-studies/glimmer-15-dense/README.md) — comparison with Qwen4 at a 262,144-token Glimmer limit, a separate 512,000-token incremental retrieval test, and the [pinned vLLM recipe](recipes/glimmer-15-dense/README.md). The warm-cache tests are not leaderboard runs.
+- [Muse Glimmer 1.5 Dense with DFlash2 on DGX Spark](case-studies/glimmer-15-dense/README.md) — Qwen4 comparison, incremental retrieval and [512K tuning, tool reliability and thermal trials](case-studies/glimmer-15-dense/qualification.md). See the [pinned vLLM recipe](recipes/glimmer-15-dense/README.md). These are not leaderboard runs.
 - [Four models build the same iPad wall dashboard](case-studies/dash-ipad.md) — a review of the apps, simulator results and signed releases. This is separate from the fixed-schedule inference leaderboard.
 
 ## Tried, not adopted
