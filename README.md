@@ -1,9 +1,9 @@
 # evals
 
-A reproducible, engine-agnostic evals harness driven by the installed
-[OpenCode](https://opencode.ai/) CLI. The active `./bench/run` path uses OpenCode's
-provider abstraction; it does not require Sparkrun or direct access to an inference
-server. Historical Sparkrun recipes and results remain in the repository for reference.
+A reproducible, engine-agnostic evals harness. `./bench/run` uses the
+[OpenCode](https://opencode.ai/) CLI for latency, tools and quality. It can also
+run [llama-benchy](https://github.com/eugr/llama-benchy) directly or import its
+JSON offline. None of these paths require Sparkrun.
 
 ## Case studies
 
@@ -18,8 +18,9 @@ server. Historical Sparkrun recipes and results remain in the repository for ref
 ## Layout
 
 ```
-bench/run           OpenCode entry point: ./bench/run [flags]
-bench/opencode_runner.py  unified perf/tools/quality runner (stdlib + OpenCode CLI)
+bench/run           entry point: ./bench/run [flags]
+bench/opencode_runner.py  phase selection, OpenCode client, summaries and publishing
+bench/benchy.py     optional live throughput grid and offline JSON import
 bench/run-sparkrun  legacy Sparkrun launcher (not used by ./bench/run)
 bench/driver.py     legacy Sparkrun driver (not used by ./bench/run)
 bench/lib.py        pure logic: parsing, summaries, leaderboard, sanitization
@@ -36,7 +37,7 @@ smoke-runs/         sanitized smoke results (gitignored)
 
 ## Running
 
-The active runner needs Python 3 and an `opencode` executable on `PATH` (or pass
+The OpenCode phases need Python 3 and an `opencode` executable on `PATH` (or pass
 `--opencode /path/to/opencode`). It does not need Sparkrun, PyYAML, or a particular
 inference server. Select a provider/model with OpenCode's `provider/model#variant`
 syntax. If `--model` is omitted, OpenCode uses its default model.
@@ -64,6 +65,67 @@ the exact read-only command in each case; this is command allowlisting, not a sa
 The generation and session APIs are experimental OpenCode V2 APIs.
 Results default to `raw-runs/`; `--publish` is required for a full run to be copied to
 `runs/` and is ignored in short mode.
+
+### llama-benchy throughput
+
+Select `--llama-benchy` or `--import-benchy FILE` alone for a throughput-only
+run. Add any combination of `--perf`, `--tools`, and `--quality` for one combined
+report. The default suite does not start an HTTP benchmark. `--conc` controls
+OpenCode workers; `--concurrency` controls only the benchmark grid.
+
+**Import a saved report.** Add `--format json --save-result report.json` to the
+upstream command. Keep that file outside the new output directory. Do not redirect
+stdout: it can include status messages. Import needs only Python 3.
+
+```sh
+# Standalone: use the model in the file. Publish to runs/ and rebuild leaderboard.md.
+./bench/run --import-benchy report.json --publish
+
+# Same measurements plus fresh OpenCode evals. Keep the result local.
+./bench/run --import-benchy report.json --model provider/team/chat \
+  --perf --tools --quality
+```
+
+**Run it directly.** Use a Python environment that already has llama-benchy
+0.4.0. Pass `--benchy-python /path/to/venv/bin/python` if it differs from the
+runner's Python. For authenticated endpoints, supply `LLAMA_BENCHY_API_KEY` in
+the environment. The runner gives the key to the benchmark parser inside the
+child process, not in the OS command line. Do not put credentials in the URL.
+
+```sh
+# Smoke: depth 0, one client, one repetition, local only.
+./bench/run --llama-benchy --base-url "$BASE_URL" --model team/chat \
+  --tokenizer "$TOKENIZER" --short
+
+# Throughput followed by OpenCode cases. Omit --tools and --quality and use
+# --model team/chat instead to run just the throughput grid.
+./bench/run --llama-benchy --base-url "$BASE_URL" --model provider/team/chat \
+  --tokenizer "$TOKENIZER" --depth 0 16384 65536 131072 259840 \
+  --concurrency 1 2 4 --pp 2048 --tg 128 --runs 3 --latency-mode generation \
+  --timeout 14400 --tools --quality --publish
+```
+
+- Standalone `--model` is the literal HTTP model ID. Combined runs require an
+  OpenCode `provider/model#variant`. The benchmark uses only the model part
+  (`team/chat` above), not the provider or variant settings. For imports the ID
+  must match the report. A shared alias does not prove the same weights ran.
+- Live defaults: depth 0, one client, pp 2048, tg 128, three repetitions and
+  generation latency mode. `--timeout` bounds the **whole grid** (default 3600 s).
+  Split large sweeps into separate reports if you need independent retries.
+- Depth excludes the measured prompt, response and chat template. Leave room
+  for all three. Use the model's actual tokenizer ID or a local directory with
+  `tokenizer.json`. Check it before a long run, especially with Tekken models.
+- The importer infers the grid and repetitions from the report. Supply `--depth`,
+  `--concurrency`, `--runs`, `--pp` or `--tg` to check the intended schedule.
+  Without these checks a completely absent depth or repetition can be invisible.
+  Use one pp/tg pair per rectangular grid. Each cell needs positive aggregate
+  and per-request decode samples for every repetition and client. Context-load
+  rows cannot substitute for measurements. Invalid or failed runs do not publish.
+- Use a fresh `--output` directory. `perf.json` contains measurement fields and
+  samples, not arbitrary input metadata. `summary.json` and `summary.md` show
+  the grid separately from OpenCode's `performance.jsonl` probes. The leaderboard
+  shows the smallest and largest depths at c1/c4. Compare runs with matching
+  schedules, latency modes, cache settings and network paths.
 
 The legacy commands remain available as `./bench/run-sparkrun` for historical
 reproduction, but they are not part of the active OpenCode path.

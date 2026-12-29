@@ -151,13 +151,13 @@ def cell_text(cell: dict | None, field: str, nd: int) -> str:
 OVERVIEW_METRICS = (("Aggregate decode tok/s", "tg_tok_s", 1), ("Per-request decode tok/s", "tg_req_tok_s", 1), ("Prefill tok/s", "pp_tok_s", 0))
 
 
-def perf_overview(grid: list[dict]) -> dict:
+def perf_overview(grid: list[dict], metrics=OVERVIEW_METRICS) -> dict:
     """At-a-glance table: one row per metric x depth, one column per concurrency run."""
     concs = sorted({c["concurrency"] for c in grid or []})
     depths = sorted({c["depth"] for c in grid or []})
     key = {(c["depth"], c["concurrency"]): c for c in grid or []}
     rows = [{"metric": title, "depth": d, "values": {f"c{c}": ("—" if (d, c) not in key else cell_text(key[(d, c)], field, nd)) for c in concs}}
-            for title, field, nd in OVERVIEW_METRICS for d in depths]
+            for title, field, nd in metrics for d in depths]
     return {"columns": [f"c{c}" for c in concs], "rows": rows}
 
 
