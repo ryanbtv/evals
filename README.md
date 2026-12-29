@@ -1,8 +1,9 @@
 # evals
 
-A reproducible benchmark harness for local LLM inference on an NVIDIA DGX Spark,
-built on [sparkrun](https://github.com/spark-arena/sparkrun)'s Python benchmark API.
-Every model runs the same fixed schedule, so results compare directly.
+A reproducible, engine-agnostic evals harness driven by the installed
+[OpenCode](https://opencode.ai/) CLI. The active `./bench/run` path uses OpenCode's
+provider abstraction; it does not require Sparkrun or direct access to an inference
+server. Historical Sparkrun recipes and results remain in the repository for reference.
 
 ## Case studies
 
@@ -17,11 +18,13 @@ Every model runs the same fixed schedule, so results compare directly.
 ## Layout
 
 ```
-bench/run           entry point: ./bench/run <recipe-path>
-bench/driver.py     orchestration (sparkrun API calls, phases, server reuse, teardown)
-bench/lib.py        pure logic: parsing, task-cache recovery, summaries, leaderboard, sanitization
-bench/config.yaml   all benchmark parameters (committed; identical for every model)
-recipes/<slug>/     canonical sparkrun recipes per model: <slug>.yml, its mods/, benchmark specs
+bench/run           OpenCode entry point: ./bench/run [flags]
+bench/opencode_runner.py  unified perf/tools/quality runner (stdlib + OpenCode CLI)
+bench/run-sparkrun  legacy Sparkrun launcher (not used by ./bench/run)
+bench/driver.py     legacy Sparkrun driver (not used by ./bench/run)
+bench/lib.py        pure logic: parsing, summaries, leaderboard, sanitization
+bench/config.yaml   legacy Sparkrun benchmark parameters
+recipes/<slug>/     historical recipes and the committed qeval quality datasets
 tests/              offline unit tests (stdlib unittest)
 scripts/sync.sh     deploy the harness to the Spark / pull sanitized results back
 failed/             experiments not adopted, separate from the leaderboard
@@ -33,44 +36,55 @@ smoke-runs/         sanitized smoke results (gitignored)
 
 ## Running
 
-On the Spark, with sparkrun installed (`~/.local/bin/sparkrun`):
+The active runner needs Python 3 and an `opencode` executable on `PATH` (or pass
+`--opencode /path/to/opencode`). It does not need Sparkrun, PyYAML, or a particular
+inference server. Select a provider/model with OpenCode's `provider/model#variant`
+syntax. If `--model` is omitted, OpenCode uses its default model.
 
 ```sh
-./bench/run recipes/RadixArk_Qwen3.8-27B-NVFP4.yml   # full run (many hours)
-./bench/run /path/to/recipe.yml --dry-run            # sparkrun dry_run for every phase
-BENCH_SMOKE=1 ./bench/run /path/to/recipe.yml        # harness validation only
-~/.local/share/uv/tools/sparkrun/bin/python -m unittest discover -s tests
+# One local performance probe; nothing is published.
+./bench/run --short --perf --model acme/model
+
+# Explicit category selection; categories can be combined.
+./bench/run --perf --tools --quality --model acme/model
+
+# A full run may publish sanitized output; short mode never does.
+./bench/run --perf --quality --publish --model acme/model
+
+# Detached execution; the PID is printed and output stays in raw-runs/.
+./bench/run --short --perf --detach --model acme/model
 ```
 
-Run long jobs detached, for example
-`setsid nohup ./bench/run recipe.yml </dev/null >run.log 2>&1 &`.
-The recipe path is the only input. Change parameters only in `bench/config.yaml`,
-and only between benchmark generations.
+`--perf` runs local wall-clock latency probes. OpenCode's one-shot response does not
+provide Sparkrun-compatible token-throughput metrics, so no tok/s claim is made.
+`--quality` reuses the committed qeval prompts, datasets, and grading. `--tools` uses
+OpenCode sessions and records tool-call evidence; it does not fabricate a
+tool-eval-bench score. Tool sessions deny unexpected shell commands and allow only
+the exact read-only command in each case; this is command allowlisting, not a sandbox.
+The generation and session APIs are experimental OpenCode V2 APIs.
+Results default to `raw-runs/`; `--publish` is required for a full run to be copied to
+`runs/` and is ignored in short mode.
 
-The driver runs with sparkrun's own interpreter (`SPARKRUN_PYTHON` overrides it).
-A full run of Qwen3.8-27B-NVFP4 is estimated at about 6.5 h: about 7 min launch, about
-4.6 h performance (the long-depth c=4 cell alone is about 2.3 h) and about 1.5–2 h tools.
-A **preflight** first frees the GPU: it stops the `preflight.systemd_units` from the config
-(`sudo -n`), every sparkrun workload reported by `sparkrun.api.status` (via
-`sparkrun.api.stop`), and any other running container that requests the GPU, except
-`preflight.keep_containers`. Everything stopped is listed in `platform.json → preflight`
-and in `harness.log`. Nothing is restarted afterwards. The driver then refuses to start
-if something still answers on the recipe's port.
+The legacy commands remain available as `./bench/run-sparkrun` for historical
+reproduction, but they are not part of the active OpenCode path.
 
-**sparkrun proxy.** `sparkrun-proxy.service` (the LiteLLM gateway that Caddy fronts) holds
-sparkrun's host reservation while it runs, and every benchmark call would then fail with
-`ResourceBusy`. The preflight stops it (`sudo -n systemctl stop`) if it is active. A
-`finally` block starts it again on any exit, including SIGTERM and SIGINT, but only if the
-harness stopped it. The stop and start times are written to `platform.json → proxy` and
-`harness.log`. Endpoints behind the proxy are down for the length of a run; this is
-expected.
+Run the offline tests with:
 
-## Recipes
+```sh
+python3 -m unittest discover -s tests
+```
+
+## Legacy Sparkrun reference
+
+The sections below document the old Sparkrun workflow. They are retained for historical
+reproduction only; use `./bench/run-sparkrun`, not the active OpenCode `./bench/run`.
+
+### Recipes
 
 `recipes/` is the canonical location for the sparkrun recipes this harness runs: one
 directory per model, holding the recipe `<slug>.yml`, the `mods/` it references (paths
 resolve relative to the recipe), and any per-model benchmark spec files. Run a published
-recipe with `./bench/run recipes/<slug>/<slug>.yml`; flat names like
+recipe with `./bench/run-sparkrun recipes/<slug>/<slug>.yml`; flat names like
 `RadixArk_Qwen3.8-27B-NVFP4.yml` also sit directly in `recipes/`. Everyone sharing the
 harness should take recipes from here; keep edits in this repo so runs stay reproducible.
 
@@ -81,7 +95,7 @@ existing run, for example the 2026-10-25 run whose 259968 depth exceeded the con
 window:
 
 ```sh
-./bench/run --rerun-perf-depth 259840 --merge-into raw-runs/<run-id> /path/to/recipe.yml
+./bench/run-sparkrun --rerun-perf-depth 259840 --merge-into raw-runs/<run-id> /path/to/recipe.yml
 ```
 
 It runs only the performance phase at that one depth, with every other parameter from

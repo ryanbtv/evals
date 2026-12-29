@@ -130,21 +130,23 @@ def run(data_dir, out_dir, base, model, conc=4, tasks=None):
     for f in ("DONE", "FAILED"):
         if os.path.exists(os.path.join(out_dir, f)):
             os.remove(os.path.join(out_dir, f))
-    json.dump(dict(base=base, model=model, conc=conc, sampling=SAMPLING, max_tokens=MAX_TOKENS, tasks=TASKS,
-                   started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())),
-              open(os.path.join(out_dir, "meta.json"), "w"), indent=1)
+    with open(os.path.join(out_dir, "meta.json"), "w") as f:
+        json.dump(dict(base=base, model=model, conc=conc, sampling=SAMPLING, max_tokens=MAX_TOKENS, tasks=TASKS,
+                       started=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), f, indent=1)
     lock = threading.Lock()
     counts = {}
     for task in (tasks or list(TASKS)):
         _, _, _, _, reps, effort = TASKS[task]
-        rows = [json.loads(l) for l in open(os.path.join(data_dir, task + ".jsonl"))]
+        with open(os.path.join(data_dir, task + ".jsonl")) as f:
+            rows = [json.loads(l) for l in f]
         path = os.path.join(out_dir, task + ".jsonl")
         done = set()
         if os.path.exists(path):
-            for l in open(path):
-                d = json.loads(l)
-                if "error" not in d:
-                    done.add((d["id"], d["rep"]))
+            with open(path) as f:
+                for l in f:
+                    d = json.loads(l)
+                    if "error" not in d:
+                        done.add((d["id"], d["rep"]))
         jobs = [(r, k) for k in range(reps) for r in rows if (r["_id"], k) not in done]
         print(f"[{time.strftime('%H:%M:%S')}] {task}: {len(jobs)} to run ({len(done)} cached)", flush=True)
         n = 0
@@ -200,20 +202,22 @@ def score(data_dir, out_dir):
         path = os.path.join(out_dir, task + ".jsonl")
         if not os.path.exists(path) or task == "ifeval":
             continue
-        rows = {json.loads(l)["_id"]: json.loads(l) for l in open(os.path.join(data_dir, task + ".jsonl"))}
+        with open(os.path.join(data_dir, task + ".jsonl")) as f:
+            rows = {json.loads(l)["_id"]: json.loads(l) for l in f}
         items = {}
         meta = dict(n=0, errors=0, truncated=0, comp_tokens=0)
-        for l in open(path):
-            d = json.loads(l)
-            meta["n"] += 1
-            if "error" in d:
-                meta["errors"] += 1
-                g = 0 if task != "simpleqa" else "wrong"
-            else:
-                g = grade(task, d, rows[d["id"]])
-                meta["truncated"] += d.get("finish") == "length"
-                meta["comp_tokens"] += (d.get("usage") or {}).get("completion_tokens", 0)
-            items.setdefault(d["id"], []).append(g)
+        with open(path) as f:
+            for l in f:
+                d = json.loads(l)
+                meta["n"] += 1
+                if "error" in d:
+                    meta["errors"] += 1
+                    g = 0 if task != "simpleqa" else "wrong"
+                else:
+                    g = grade(task, d, rows[d["id"]])
+                    meta["truncated"] += d.get("finish") == "length"
+                    meta["comp_tokens"] += (d.get("usage") or {}).get("completion_tokens", 0)
+                items.setdefault(d["id"], []).append(g)
         if task == "simpleqa":
             vals = [v[0] for v in items.values()]
             meta.update({k: vals.count(k) for k in ("correct", "wrong", "abstain")})
@@ -223,7 +227,8 @@ def score(data_dir, out_dir):
             meta["acc"] = round(sum(sum(v) / len(v) for v in items.values()) / len(items), 4)
         meta["per_item"] = items
         res[task] = meta
-    json.dump(res, open(os.path.join(out_dir, "scores.json"), "w"))
+    with open(os.path.join(out_dir, "scores.json"), "w") as f:
+        json.dump(res, f)
     print(json.dumps({t: {k: v for k, v in m.items() if k != "per_item"} for t, m in res.items()}, indent=1))
 
 
@@ -237,7 +242,8 @@ if __name__ == "__main__":
         try:
             run(a[1], a[2], a[3], a[4], conc, tasks)
         except BaseException as e:
-            open(os.path.join(a[2], "FAILED"), "w").write(repr(e))
+            with open(os.path.join(a[2], "FAILED"), "w") as f:
+                f.write(repr(e))
             print("QEVAL_FAILED", repr(e), flush=True)
             raise
     elif a[0] == "score":
