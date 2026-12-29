@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Engine-agnostic evals through the installed OpenCode CLI.
+"""Engine-agnostic evals with OpenCode and optional llama-benchy throughput.
 
-The runner has no Sparkrun or inference-server dependency.  Generation uses
-OpenCode's stateless provider API; tool cases use an OpenCode session so tool
-calls can be inspected.  All output is local unless --publish is explicitly
-used for a non-short run.
+OpenCode handles latency, tools and quality. Only live llama-benchy needs a
+direct endpoint. Saved JSON imports need neither client. All output is local
+unless --publish is explicitly used for a non-short run.
 """
 from __future__ import annotations
 
@@ -22,6 +21,9 @@ import threading
 import time
 import uuid
 from typing import Any
+
+import benchy
+import lib
 
 REPO = Path(__file__).resolve().parent.parent
 QUALITY_DIR = REPO / "recipes" / "unsloth_Qwen4-35B-A3B-GGUF" / "quality"
@@ -82,6 +84,7 @@ class OpenCodeClient:
             result = subprocess.run(
                 command, capture_output=True, text=True, timeout=self.timeout,
                 stdin=subprocess.DEVNULL,
+                env={k: v for k, v in os.environ.items() if k != 'LLAMA_BENCHY_API_KEY'},
             )
         except subprocess.TimeoutExpired as exc:
             raise OpenCodeError(f"OpenCode API call timed out after {self.timeout}s") from exc
@@ -329,28 +332,37 @@ def run_tools(client: OpenCodeClient, model: dict | None, output: Path,
     return {"cases": len(results), "tool_calls": sum(len(x.get("tool_calls") or []) for x in results)}
 
 
-def write_summary(output: Path, run_id: str, model: str | None, phases: dict) -> dict:
+def write_summary(output: Path, run_id: str, model: str | None, phases: dict,
+                  grid: list[dict] | None = None, runner: str = 'opencode') -> dict:
+    limitations = []
+    if 'perf' in phases:
+        limitations.append('OpenCode latency probes do not measure token throughput.')
+    if 'tools' in phases:
+        limitations.append('Tool cases record session evidence; no tool-eval-bench score is claimed.')
     summary = {
-        "run_id": run_id, "model": model or "default", "runner": "opencode",
-        "phases": phases, "perf_grid": [], "tools": {"final_score": None},
-        "resources": {}, "limitations": [
-            "OpenCode one-shot generation does not provide Sparkrun-compatible throughput metrics.",
-            "Tool cases record session evidence; no tool-eval-bench score is claimed.",
-        ],
+        "run_id": run_id, "model": model or "default", "runner": runner,
+        "phases": phases, "perf_grid": grid or [], "tools": {"final_score": None},
+        "resources": {}, "limitations": limitations,
     }
     (output / "summary.json").write_text(json.dumps(summary, indent=2))
-    (output / "summary.md").write_text(
-        f"# OpenCode evals — {run_id}\n\n- Runner: OpenCode provider API\n"
-        f"- Model: {model or 'default'}\n- Phases: {', '.join(phases)}\n\n"
-        "Results are local unless --publish was requested for a full run.\n"
-    )
+    lines = [f"# Evals — {run_id}", "", f"- Runner: {runner}", f"- Model: {summary['model']}",
+             f"- Phases: {', '.join(phases)}", *[f'- {text}' for text in limitations], '']
+    if 'error' in phases:
+        lines += [f"**Failed:** {phases['error']}", '']
+    if grid:
+        phase = phases['llama-benchy']
+        metrics = lib.OVERVIEW_METRICS + (('End-to-end TTFT (ms)', 'e2e_ttft_ms', 0),)
+        lines += [f"## llama-benchy ({phase['source']})", '',
+                  f"[Measurements](perf.json) for `{phase['model']}`: pp {phase['pp']}, tg {phase['tg']}, "
+                  f"{phase['runs']} run(s) per cell, latency mode: {phase.get('latency_mode', 'unknown')}.", '',
+                  *lib.render_overview(lib.perf_overview(grid, metrics))]
+    lines.append('Results are local unless --publish was requested for a full run.\n')
+    (output / 'summary.md').write_text('\n'.join(lines))
     return summary
 
 
 def publish(output: Path, run_id: str) -> None:
     # Reuse the existing sanitizer, but do not invoke any Sparkrun code.
-    sys.path.insert(0, str(REPO / "bench"))
-    import lib
     destination = REPO / "runs" / run_id
     if destination.exists():
         raise OpenCodeError(f"refusing to overwrite existing published run: {destination}")
@@ -381,8 +393,8 @@ def detach(output: Path, argv: list[str]) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", help="OpenCode provider/model#variant")
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--model", help="OpenCode provider/model#variant, or literal API model for standalone llama-benchy")
     parser.add_argument("--perf", action="store_true", help="run performance latency probes")
     parser.add_argument("--tools", action="store_true", help="run session-based tool cases")
     parser.add_argument("--quality", action="store_true", help="run the qeval quality suite")
@@ -393,46 +405,62 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--detach", action="store_true", help="run detached and print its PID")
     parser.add_argument("--opencode", default=os.environ.get("OPENCODE", "opencode"),
                         help="OpenCode executable (default: PATH or OPENCODE)")
-    parser.add_argument("--timeout", type=int, default=3600, help="seconds per API call")
+    parser.add_argument("--timeout", type=int, default=3600, help="seconds per OpenCode call or whole llama-benchy grid")
+    benchy.add_arguments(parser)
     args = parser.parse_args(raw_argv)
     if os.path.sep in args.opencode or (os.path.altsep and os.path.altsep in args.opencode):
         args.opencode = str(Path(args.opencode).expanduser().resolve())
+    selected = [name for name, enabled in (("perf", args.perf), ("tools", args.tools), ("quality", args.quality)) if enabled]
+    use_benchy = args.llama_benchy or args.import_benchy is not None
+    if not selected and not use_benchy:
+        selected = ["perf"] if args.short else ["perf", "tools", "quality"]
+    benchy.configure(args, parser, bool(selected))
     try:
-        model = model_ref(args.model)
+        model = model_ref(args.model) if selected else None
     except ValueError as exc:
         parser.error(str(exc))
-    selected = [name for name, enabled in (("perf", args.perf), ("tools", args.tools), ("quality", args.quality)) if enabled]
-    if not selected:
-        selected = ["perf"] if args.short else ["perf", "tools", "quality"]
+    runner = 'opencode' if selected else 'llama-benchy'
+    if selected and use_benchy:
+        runner = 'opencode+llama-benchy'
     if args.conc < 1:
         parser.error("--conc must be at least 1")
     stamp = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S')}--{uuid.uuid4().hex}"
-    output = args.output or REPO / "raw-runs" / f"{stamp}--opencode"
+    output = args.output or REPO / "raw-runs" / f"{stamp}--{runner}"
     output = output.resolve()
+    if use_benchy and output.exists() and any(p.name not in ('pid', 'run.log') for p in output.iterdir()):
+        parser.error('use a fresh --output directory for llama-benchy')
     if args.detach:
         # Keep the child in the foreground runner, and make its output path
         # independent of the caller's working directory.
         child_argv = []
         skip = False
+        paths = {'--output': output, '--opencode': args.opencode, '--import-benchy': args.import_benchy,
+                 '--benchy-python': args.benchy_python, '--tokenizer': args.tokenizer}
         for value in raw_argv:
             if skip:
                 skip = False
                 continue
             if value == "--detach":
                 continue
-            if value in ("--output", "--opencode"):
-                skip = True
-                continue
-            if value.startswith(("--output=", "--opencode=")):
+            if value.partition('=')[0] in paths:
+                skip = '=' not in value
                 continue
             child_argv.append(value)
-        child_argv += ["--output", str(output), "--opencode", args.opencode]
+        for option, path in paths.items():
+            if path is not None:
+                child_argv += [option, str(path)]
         return detach(output, child_argv)
     output.mkdir(parents=True, exist_ok=True)
     client = OpenCodeClient(args.opencode, args.timeout)
     run_id = output.name
     phases: dict[str, dict] = {}
+    grid = []
+    label = args.model
     try:
+        if use_benchy:
+            phase, grid = benchy.run(args, model['id'] if model else args.model, output)
+            phases['llama-benchy'] = phase
+            label = label or phase['model']
         if "perf" in selected:
             phases["perf"] = run_performance(client, model, output, args.short, args.conc)
         if "tools" in selected:
@@ -441,10 +469,10 @@ def main(argv: list[str] | None = None) -> int:
             phases["quality"] = run_quality(client, model, output, args.short, args.conc)
     except Exception as exc:
         phases["error"] = str(exc)
-        write_summary(output, run_id, args.model, phases)
+        write_summary(output, run_id, label, phases, grid, runner)
         print(f"evals failed: {exc}", file=sys.stderr)
         return 1
-    summary = write_summary(output, run_id, args.model, phases)
+    write_summary(output, run_id, label, phases, grid, runner)
     if args.publish and not args.short:
         publish(output, run_id)
         print(f"published {REPO / 'runs' / run_id}")
