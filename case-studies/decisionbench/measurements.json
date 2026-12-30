@@ -1,0 +1,46 @@
+{
+  "dateUTC": "2026-12-30",
+  "dataset": "Hanno-Labs/decision-bench",
+  "revision": "071b7b2d2e1504c89e1e5a811a3f82e1bfe3aedb",
+  "orderedRowIdsSHA256": "4829b04cb19bc4e8e179af46c82dc8e452c41a645d35e11b91c74d649605305c",
+  "tasks": 43, "rowsPerTask": 10,
+  "typeOrder": ["candidate_selection", "ordinal_scoring", "binary_classification"],
+  "attemptsByType": [300, 40, 90],
+  "pairedRows": {"strict": 367, "adjusted": 425},
+  "pairedOrdinalRows": {"strict": 38, "adjusted": 40},
+  "completed": {
+    "google/gemini-decision-2": {
+      "stage": 2, "p50ms": 184, "p95ms": 323, "p99ms": 426, "reportedCount": 430, "reportedUSD": 0.038518600, "reportedPer1kUSD": 0.089578,
+      "strict": {"valid": 430, "correctByType": [226, 22, 81], "paired": {"correct": 285, "nll": 0.931, "brier": 0.357, "rankMAE": 0.735}},
+      "adjusted": {"valid": 430, "correctByType": [226, 22, 81], "paired": {"correct": 324, "nll": 1.037, "brier": 0.379, "rankMAE": 0.800}}
+    },
+    "microsoft/microsoft-decision-1.1": {
+      "stage": 1, "p50ms": 206, "p95ms": 328, "p99ms": 863, "reportedCount": 428, "reportedUSD": 0.013211058, "reportedPer1kUSD": 0.030867,
+      "strict": {"valid": 428, "correctByType": [217, 23, 83], "paired": {"correct": 282, "nll": 1.150, "brier": 0.383, "rankMAE": 0.718}},
+      "adjusted": {"valid": 428, "correctByType": [217, 23, 83], "paired": {"correct": 320, "nll": 1.301, "brier": 0.408, "rankMAE": 0.766}}
+    },
+    "nvidia/nemotron-3.5-decision-8b": {
+      "stage": 2, "p50ms": 172, "p95ms": 349, "p99ms": 457, "reportedCount": 430, "reportedUSD": 0.020743296, "reportedPer1kUSD": 0.048240,
+      "strict": {"valid": 430, "correctByType": [217, 23, 82], "paired": {"correct": 279, "nll": 1.310, "brier": 0.408, "rankMAE": 0.689}},
+      "adjusted": {"valid": 430, "correctByType": [217, 23, 82], "paired": {"correct": 317, "nll": 1.518, "brier": 0.440, "rankMAE": 0.751}}
+    },
+    "cloudflare/clef": {
+      "stage": 2, "p50ms": 222, "p95ms": 884, "p99ms": 2505, "reportedCount": 430, "reportedUSD": 0.106496256, "reportedPer1kUSD": 0.247666,
+      "receiptsByUSDPerMillionInputTokens": {"0.240": 254, "0.192": 176},
+      "strict": {"valid": 384, "correctByType": [183, 23, 81], "paired": {"correct": 276, "nll": 0.868, "brier": 0.376, "rankMAE": 0.675}},
+      "adjusted": {"valid": 427, "correctByType": [211, 23, 81], "paired": {"correct": 313, "nll": 0.969, "brier": 0.399, "rankMAE": 0.724}}
+    },
+    "cloudflare/clef-flash": {
+      "stage": 2, "p50ms": 239, "p95ms": 511, "p99ms": 780, "reportedCount": 429, "reportedUSD": 0.016352350, "reportedPer1kUSD": 0.038117,
+      "strict": {"valid": 403, "correctByType": [190, 22, 78], "paired": {"correct": 266, "nll": 0.869, "brier": 0.404, "rankMAE": 0.712}},
+      "adjusted": {"valid": 429, "correctByType": [207, 22, 78], "paired": {"correct": 303, "nll": 0.973, "brier": 0.424, "rankMAE": 0.749}}
+    },
+    "typesafe/jev-1.16": {
+      "stage": 2, "p50ms": 138, "p95ms": 232, "p99ms": 316, "reportedCount": 430, "reportedUSD": 0.011494077, "reportedPer1kUSD": 0.026730,
+      "strict": {"valid": 430, "correctByType": [222, 23, 52], "paired": {"correct": 255, "nll": 4.228, "brier": 0.459, "rankMAE": 0.723}},
+      "adjusted": {"valid": 430, "correctByType": [222, 23, 52], "paired": {"correct": 292, "nll": 4.837, "brier": 0.482, "rankMAE": 0.789}}
+    }
+  },
+  "unranked": {"perplexity/pplx-decider-v1.3:free": {"stage": 2, "attempted": 2, "http429": 2, "valid": 0, "reportedCount": 0, "reportedUSD": null}},
+  "geminiVsMicrosoft": {"shared": 428, "bothCorrect": 310, "geminiOnly": 17, "microsoftOnly": 13, "bothWrong": 88, "exactTwoSidedMcNemarP": 0.585}
+}
