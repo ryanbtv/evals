@@ -7,6 +7,7 @@ JSON offline. None of these paths require Sparkrun.
 
 ## Case studies
 
+- [Four models on DGX Spark with llama-benchy](case-studies/dgx-four-models/README.md) — first-token latency and decode throughput at 65,536 and 259,840 tokens with one, two and four concurrent requests.
 - [SciFact: local Qwen vs. Azure and Copilot embeddings](case-studies/scifact/README.md) — retrieval quality across 300 claims, single-query latency and bulk indexing time.
 - [DecisionBench pilot](case-studies/decisionbench/README.md) — accuracy, probability quality, latency and reported cost across six completed OpenRouter routes.
 - [Muse Glimmer 1.5 Dense with DFlash2 on DGX Spark](case-studies/glimmer-15-dense/README.md) — Qwen4 comparison, incremental retrieval and [512K tuning, tool reliability and thermal trials](case-studies/glimmer-15-dense/qualification.md). See the [pinned vLLM recipe](recipes/glimmer-15-dense/README.md). These are not leaderboard runs.
