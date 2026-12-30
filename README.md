@@ -7,6 +7,7 @@ JSON offline. None of these paths require Sparkrun.
 
 ## Case studies
 
+- [DecisionBench pilot](case-studies/decisionbench/README.md) — accuracy, probability quality, latency and reported cost across six completed OpenRouter routes.
 - [Muse Glimmer 1.5 Dense with DFlash2 on DGX Spark](case-studies/glimmer-15-dense/README.md) — Qwen4 comparison, incremental retrieval and [512K tuning, tool reliability and thermal trials](case-studies/glimmer-15-dense/qualification.md). See the [pinned vLLM recipe](recipes/glimmer-15-dense/README.md). These are not leaderboard runs.
 - [Four models build the same iPad wall dashboard](case-studies/dash-ipad.md) — a review of the apps, simulator results and signed releases. This is separate from the fixed-schedule inference leaderboard.
 
