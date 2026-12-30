@@ -1,0 +1,62 @@
+{
+  "dateUTC": "2026-12-30",
+  "dataset": "BEIR/scifact",
+  "split": "test",
+  "archiveSHA256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+  "documents": 5183, "queries": 300, "judgments": 339,
+  "queriesByRelevantCount": {"1": 277, "2": 14, "3": 4, "4": 3, "5": 2},
+  "singleQueries": 30,
+  "primaryMetric": "ndcg10",
+  "routes": {
+    "qwen": {
+      "provider": "LM Studio", "model": "Qwen/Qwen3-Embedding-8B-GGUF", "quantization": "Q4_K_M",
+      "dimensions": 4096, "batchLimit": 4, "requests": 1394, "inputTokens": null,
+      "p50ms": 183, "p95ms": 195, "docsPerSecond": 1.154727, "elapsedSeconds": 4545,
+      "ndcg10": 0.77983116, "recall5": 0.85977778, "mrr10": 0.73891402, "precision5": 0.192,
+      "firstHitByRank": [192, 37, 16, 11, 6, 2, 4, 7, 1, 0], "missesAt10": 24,
+      "hitsByRankByRelevantCount": {
+        "1": [181, 30, 16, 9, 5, 2, 4, 6, 1, 0],
+        "2": [4, 6, 3, 4, 2, 1, 0, 3, 0, 0],
+        "3": [3, 3, 3, 0, 1, 0, 1, 0, 1, 0],
+        "4": [2, 3, 0, 2, 3, 0, 1, 1, 0, 0],
+        "5": [2, 2, 1, 1, 2, 1, 0, 0, 1, 0]
+      }
+    },
+    "azure": {
+      "provider": "Azure OpenAI", "model": "text-embedding-3-large", "version": "1", "sku": "Standard",
+      "dimensions": 3072, "batchLimit": 16, "requests": 371, "inputTokens": 1663782,
+      "retailUSDPerMillion": 0.143, "estimatedRetailUSD": 0.237921,
+      "p50ms": 222, "p95ms": 584, "docsPerSecond": 24.441740, "elapsedSeconds": 1124,
+      "ndcg10": 0.77718174, "recall5": 0.83311111, "mrr10": 0.74504762, "precision5": 0.18466667,
+      "firstHitByRank": [200, 24, 19, 9, 3, 5, 5, 2, 3, 2], "missesAt10": 28,
+      "hitsByRankByRelevantCount": {
+        "1": [185, 20, 19, 8, 3, 4, 5, 2, 2, 2],
+        "2": [6, 5, 1, 4, 0, 3, 2, 0, 1, 1],
+        "3": [4, 2, 2, 1, 1, 0, 1, 0, 0, 0],
+        "4": [3, 3, 0, 2, 0, 2, 1, 0, 1, 0],
+        "5": [2, 1, 2, 2, 1, 0, 1, 1, 0, 0]
+      }
+    },
+    "copilot": {
+      "provider": "GitHub Copilot", "model": "text-embedding-3-small",
+      "dimensions": 1536, "batchLimit": 16, "requests": 371, "inputTokens": 1663782,
+      "p50ms": 222, "p95ms": 502, "docsPerSecond": 32.299765, "elapsedSeconds": 371,
+      "ndcg10": 0.72964450, "recall5": 0.79327778, "mrr10": 0.69710450, "precision5": 0.178,
+      "firstHitByRank": [186, 21, 18, 12, 6, 10, 3, 1, 1, 1], "missesAt10": 41,
+      "hitsByRankByRelevantCount": {
+        "1": [171, 17, 18, 10, 5, 9, 3, 1, 1, 1],
+        "2": [6, 6, 2, 4, 2, 1, 2, 1, 0, 0],
+        "3": [4, 2, 1, 2, 1, 1, 0, 0, 0, 0],
+        "4": [3, 3, 2, 1, 0, 1, 1, 1, 0, 0],
+        "5": [2, 0, 2, 1, 2, 0, 0, 1, 0, 0]
+      }
+    }
+  },
+  "qwenAzureHitsAt5": {"both": 249, "qwenOnly": 13, "azureOnly": 6, "neither": 32},
+  "bootstrap": {"resamples": 10000, "seed": 20261229, "confidence": 0.95, "method": "paired percentile"},
+  "pairedNdcg10": [
+    {"a": "qwen", "b": "azure", "delta": 0.00264942, "low": -0.01800818, "high": 0.02342004, "wins": 50, "ties": 209, "losses": 41},
+    {"a": "qwen", "b": "copilot", "delta": 0.05018666, "low": 0.02533006, "high": 0.07525578, "wins": 75, "ties": 192, "losses": 33},
+    {"a": "azure", "b": "copilot", "delta": 0.04753724, "low": 0.02439056, "high": 0.07130453, "wins": 73, "ties": 198, "losses": 29}
+  ]
+}
