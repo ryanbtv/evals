@@ -1,0 +1,94 @@
+{
+  "name": "upstream",
+  "model": "qwen4-35b-a3b",
+  "argv": [
+    "<INFERIX>/build-native/apps/infernix-serve",
+    "<MODELS>/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix.infernix",
+    "--ngram-volume",
+    "<MODELS>/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix/Qwen4-35B-A3B-NVFP4-Infernix.infernix.ngram",
+    "--config",
+    "<INFERIX>/recipes/qwen4-35b-a3b-fastest.toml",
+    "--draft-model",
+    "<WORK-QWEN4>/Qwen4-35B-A3B-DFlash2-IncoAI-Infernix.infernix",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18084",
+    "--pending-timeout-ms",
+    "600000",
+    "--kv-capacity",
+    "524288",
+    "--fast-path",
+    "screened-lm-head",
+    "--fast-path",
+    "hc-i8-residual",
+    "--fast-path",
+    "qsa-blk8-pool"
+  ],
+  "env": {
+    "INFERNIX_EXPERTS_ON_GPU": "1",
+    "INFERNIX_PREFILL_MOE_MASS_CAP": "0.10",
+    "INFERNIX_TIERED_LM_HEAD": "1",
+    "INFERNIX_DRAFT_EXPERT_PRUNE": "0.10",
+    "INFERNIX_ADAPTIVE_GAMMA": "1",
+    "INFERNIX_TMP_SCREENED_VERIFY": "0",
+    "INFERNIX_PREFILL_MOE_A4_TERMS": "1",
+    "INFERNIX_PREFILL_NVFP4_A4_TERMS": "1"
+  },
+  "pool": 524288,
+  "cells": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      65536,
+      1
+    ],
+    [
+      65536,
+      2
+    ],
+    [
+      65536,
+      4
+    ],
+    [
+      128768,
+      1
+    ],
+    [
+      128768,
+      2
+    ],
+    [
+      128768,
+      4
+    ],
+    [
+      259840,
+      1
+    ],
+    [
+      259840,
+      2
+    ]
+  ],
+  "blocked": false
+}

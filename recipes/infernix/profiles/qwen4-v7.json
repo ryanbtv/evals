@@ -1,0 +1,157 @@
+{
+  "name": "v7",
+  "model": "Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix",
+  "argv": [
+    "<WORK-QWEN4>/native/apps/infernix-serve",
+    "<MODELS>/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix.infernix",
+    "--ngram-volume",
+    "<MODELS>/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix/Qwen4-35B-A3B-NVFP4-Infernix.infernix.ngram",
+    "--draft-model",
+    "<WORK-QWEN4>/Qwen4-35B-A3B-DFlash2-IncoAI-Infernix.infernix",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18084",
+    "--pending-timeout-ms",
+    "600000",
+    "--kv-capacity",
+    "1572864",
+    "--model-id",
+    "Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix",
+    "--ngram-residency",
+    "ram",
+    "--max-context",
+    "262144",
+    "--kv-dtype",
+    "fp8",
+    "--max-concurrency",
+    "10",
+    "--prefill-chunk",
+    "4096",
+    "--host-context-mib",
+    "16384",
+    "--expert-a4-activations",
+    "--a8-activations",
+    "--fast-path",
+    "screened-lm-head",
+    "--fast-path",
+    "hc-i8-residual",
+    "--fast-path",
+    "qsa-blk8-pool",
+    "--fast-path",
+    "fp16-gdn-state",
+    "--spec",
+    "dflash2",
+    "--draft-tokens",
+    "auto",
+    "--ngram-draft-tokens",
+    "63",
+    "--ngram-min-match",
+    "8",
+    "--temperature",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.01",
+    "--reasoning-effort",
+    "high",
+    "--default-max-tokens",
+    "65536",
+    "--decode-share",
+    "0.0"
+  ],
+  "env": {
+    "INFERNIX_EXPERTS_ON_GPU": "1",
+    "INFERNIX_TIERED_LM_HEAD": "1",
+    "INFERNIX_DRAFT_LM_HEAD_HOT_ONLY": "1",
+    "INFERNIX_TIERED_HOT_ROWS": "65536",
+    "INFERNIX_TMP_SCREENED_VERIFY": "0",
+    "INFERNIX_ADAPTIVE_GAMMA": "1",
+    "INFERNIX_DFLASH_TRIM_W": "1",
+    "INFERNIX_DEFERRED_GDN_FOLD": "1",
+    "INFERNIX_OMMA_MAX16": "1",
+    "INFERNIX_Q8_A8_MIN_TOKENS": "48",
+    "INFERNIX_DRAFT_EXPERT_PRUNE": "0.20",
+    "INFERNIX_DFLASH_PAIR_MAX_DRAFTS": "7",
+    "INFERNIX_MULTIROW_MAX_DRAFTS": "5",
+    "INFERNIX_MULTIROW_WIDTH_COST": "0.08",
+    "INFERNIX_HETERO_MIN_REACH": "0.20",
+    "INFERNIX_DRAFT_TEMP_CAP": "0.3",
+    "INFERNIX_DFLASH_DRAFT_COST": "0.08"
+  },
+  "pool": 1572864,
+  "cells": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      65536,
+      1
+    ],
+    [
+      65536,
+      2
+    ],
+    [
+      65536,
+      4
+    ],
+    [
+      65536,
+      8
+    ],
+    [
+      65536,
+      10
+    ],
+    [
+      128768,
+      1
+    ],
+    [
+      128768,
+      2
+    ],
+    [
+      128768,
+      4
+    ],
+    [
+      128768,
+      8
+    ],
+    [
+      259840,
+      1
+    ],
+    [
+      259840,
+      2
+    ],
+    [
+      259840,
+      4
+    ]
+  ],
+  "blocked": false
+}

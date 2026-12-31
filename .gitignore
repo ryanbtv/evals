@@ -3,3 +3,7 @@ smoke-runs/
 .harness-commit
 __pycache__/
 *.pyc
+# Generated working output and libs, not inputs: fresh qeval runs write here;
+# the committed datasets stay tracked under quality/data/.
+recipes/unsloth_Qwen4-35B-A3B-GGUF/quality/out/
+recipes/unsloth_Qwen4-35B-A3B-GGUF/quality/ifeval_lib/
