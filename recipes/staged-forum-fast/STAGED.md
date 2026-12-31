@@ -22,3 +22,8 @@ Watch: sampling override (presence_penalty 1.5, min_p 0.05, reasoning_effort xhi
 - Results: runs/20261210T060333Z--qwen4-35b-a3b-nvfp4-forum-fast (tg/req c1 80.8 @ 65536, 89.7 @ 259840; tools 88).
 - The directory keeps its staging name because the boot unit and rollback steps use this path.
 - The SGLang fallback recipe is recipes/RadixArk_Qwen4-35B-A3B-NVFP4/RadixArk_Qwen4-35B-A3B-NVFP4.yml. On dgx01 the flat copy ~/recipes/RadixArk_Qwen4-35B-A3B-NVFP4.yml is identical.
+
+## 2026-12-30 observation — boot unit repointed to NemoChonk
+- Read-only observation: sparkrun-workloads.service ExecStart now targets ~/nemochonk-20261227/bench-recipe/nemochonk-nano-nvfp4-vllm.yaml, not this recipe. ExecStartPre checks: nemochonk-guard.service active + MemAvailable >= 102 GiB. The 88 GiB gate above is historical (as of 2026-12-14).
+- Public-safe snapshots of the boot and rollback yamls: recipes/archive/nemochonk-boot/ (sanitized, not deployable; host paths replaced).
+- The rollback paths above (lines 10 and 18) remain valid. The unit has no Ansible role; unit changes are out of scope for this repo.

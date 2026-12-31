@@ -29,7 +29,8 @@ bench/run-sparkrun  legacy Sparkrun launcher (not used by ./bench/run)
 bench/driver.py     legacy Sparkrun driver (not used by ./bench/run)
 bench/lib.py        pure logic: parsing, summaries, leaderboard, sanitization
 bench/config.yaml   legacy Sparkrun benchmark parameters
-recipes/<slug>/     historical recipes and the committed qeval quality datasets
+recipes/<slug>/     historical recipes and the committed qeval quality datasets;
+                    catalog by engine: recipes/README.md
 tests/              offline unit tests (stdlib unittest)
 scripts/sync.sh     deploy the harness to the Spark / pull sanitized results back
 failed/             experiments not adopted, separate from the leaderboard
@@ -149,7 +150,9 @@ reproduction only; use `./bench/run-sparkrun`, not the active OpenCode `./bench/
 
 `recipes/` is the canonical location for the sparkrun recipes this harness runs: one
 directory per model, holding the recipe `<slug>.yml`, the `mods/` it references (paths
-resolve relative to the recipe), and any per-model benchmark spec files. Run a published
+resolve relative to the recipe), and any per-model benchmark spec files. The full
+catalog — by engine, with provenance, archived vs runnable status, and run-only
+versions — is [recipes/README.md](recipes/README.md). Run a published
 recipe with `./bench/run-sparkrun recipes/<slug>/<slug>.yml`; flat names like
 `RadixArk_Qwen3.8-27B-NVFP4.yml` also sit directly in `recipes/`. Everyone sharing the
 harness should take recipes from here; keep edits in this repo so runs stay reproducible.

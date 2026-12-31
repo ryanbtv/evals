@@ -1,0 +1,66 @@
+--- /dev/null
++++ b/src/artifact/weights_vmm.h
+@@ -0,0 +1,25 @@
++#pragma once
++#include "core/vmm_arena.h"
++#include <cuda_runtime.h>
++#include <cstdio>
++#include <memory>
++#include <stdexcept>
++namespace infernix::artifact {
++struct ResidentWeights {
++    static constexpr std::size_t chunk = 128ULL << 20;
++    VmmRange storage;
++    ResidentWeights(int device, std::size_t bytes) : storage(device, bytes, chunk) {
++        int current = -1;
++        if (cudaGetDevice(&current) != cudaSuccess || current != device || storage.reserved_bytes() < bytes)
++            throw std::runtime_error("invalid resident weight mapping");
++        for (std::size_t i = 0; i < storage.chunk_count(); ++i)
++            if (!storage.map(i)) throw std::runtime_error("resident weight VMM out of memory");
++        if (storage.mapped_bytes() != storage.reserved_bytes()) throw std::runtime_error("incomplete mapping");
++        std::fprintf(stderr, "resident-vmm128 device=%d bytes=%zu mapped=%zu chunks=%zu\n",
++                     device, bytes, storage.mapped_bytes(), storage.chunk_count());
++    }
++    ~ResidentWeights() noexcept {
++        if (cudaDeviceSynchronize() != cudaSuccess) std::terminate();
++    }
++};
++}
+--- a/src/artifact/materializer.h
++++ b/src/artifact/materializer.h
+@@ -16,6 +16,7 @@
+ #include <vector>
+ 
+ namespace infernix::artifact {
++struct ResidentWeights;
+ 
+ class Reader;
+ 
+@@ -172,6 +173,7 @@
+     void locate_streamed(const Reader& reader, const MaterializationPlan& plan);
+     void bind_host_objects(const Reader& reader, std::vector<HostPlacement>& placements);
+ 
++    std::shared_ptr<ResidentWeights> resident_;
+     std::unique_ptr<DeviceArena> arena_;
+     std::unique_ptr<DeviceArena> transient_;
+     std::vector<ObjectHandle> transient_objects_;
+--- a/src/artifact/materializer.cpp
++++ b/src/artifact/materializer.cpp
+@@ -1,4 +1,5 @@
+ #include "artifact/materializer.h"
++#include "artifact/weights_vmm.h"
+ 
+ #include "artifact/framing.h"
+ #include "artifact/reader.h"
+@@ -481,6 +482,11 @@
+         }
+         device_base = static_cast<std::byte*>(arena.data);
+         out.eviction_pool_ = std::move(eviction_pool);
++    } else if (plan.device_capacity_bytes >= (32ULL << 30)) {
++        const auto bytes = static_cast<std::size_t>(plan.device_capacity_bytes);
++        out.resident_ = std::make_shared<ResidentWeights>(device.device, bytes);
++        device_base = static_cast<std::byte*>(out.resident_->storage.base());
++        out.arena_ = std::make_unique<DeviceArena>(DeviceSpan{device_base, bytes});
+     } else if (plan.device_capacity_bytes) {
+         out.arena_ =
+             std::make_unique<DeviceArena>(static_cast<std::size_t>(plan.device_capacity_bytes));

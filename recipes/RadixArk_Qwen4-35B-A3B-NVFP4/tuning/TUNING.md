@@ -31,8 +31,8 @@ Harness: ~/evals/bench/run (same config.yaml for every run). Tool eval forces te
 Installed C (DFlash2 block 8 = model-card default, fp8 KV, max-running 8, chunked prefill 16384) as recipes/RadixArk_Qwen4-35B-A3B-NVFP4/RadixArk_Qwen4-35B-A3B-NVFP4.yml (served name: qwen4-35b-a3b). The original recipe is tuning/baseline.yml.
 Not pursued: mixed-chunk (crashes with DFLASH), MTP tuning (DFlash beats it by ~35% decode), sampling defaults (tool eval runs at temperature 0).
 
-## C vs E decode-only check (2026-12-04, live server, c-vs-e/decode_test.py)
-Single request, temperature 0, thinking off, 512 output tokens, 3 reps x 4 prompts (2 no-context, ~51-63K, ~188-191K). Raw rows: c-vs-e/C-run1.json, c-vs-e/E-run1.json.
+## C vs E decode-only check (2026-12-04, live server, case-studies/radixark-qwen4-c-vs-e/decode_test.py)
+Single request, temperature 0, thinking off, 512 output tokens, 3 reps x 4 prompts (2 no-context, ~51-63K, ~188-191K). Raw rows: case-studies/radixark-qwen4-c-vs-e/C-run1.json, case-studies/radixark-qwen4-c-vs-e/E-run1.json.
 
 | | no-ctx tg | ~57K tg | ~190K tg | all-12 mean tg | ~57K pp | ~190K pp |
 |---|---:|---:|---:|---:|---:|---:|

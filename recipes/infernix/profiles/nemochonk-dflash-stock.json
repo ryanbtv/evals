@@ -1,0 +1,155 @@
+{
+  "name": "dflash",
+  "model": "nemochonk-nano",
+  "argv": [
+    "<INFERIX>/build-native/apps/infernix-serve",
+    "<MODELS>/nemochonk-matrix-lvJ8SC35/NemoChonk-Nano-95B-A7B-Preview-NVFP4-Infernix.infernix",
+    "--config",
+    "<INFERIX>/recipes/nemochonk-nano-fastest.toml",
+    "--spec",
+    "dflash2",
+    "--draft-model",
+    "<MODELS>/nemochonk-matrix-lvJ8SC35/NemoChonk-Nano-95B-A7B-DFlash2-Infernix.infernix",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18084",
+    "--max-context",
+    "524288",
+    "--max-concurrency",
+    "8",
+    "--kv-capacity",
+    "2097152",
+    "--kv-dtype",
+    "fp8",
+    "--prefill-chunk",
+    "20480",
+    "--pending-timeout-ms",
+    "600000",
+    "--max-pending-requests",
+    "7",
+    "--draft-tokens",
+    "auto",
+    "--ngram-draft-tokens",
+    "auto",
+    "--fast-path",
+    "nvfp4-a4-pair",
+    "--fast-path",
+    "expert-a4-residual",
+    "--fast-path",
+    "fp16-gdn-state",
+    "--fast-path",
+    "prompt-pv8",
+    "--fast-path",
+    "qsa-blk8-pool",
+    "--fast-path",
+    "qsa-hier64-16",
+    "--fast-path",
+    "hc-i8-residual",
+    "--fast-path",
+    "batched-decode",
+    "--fast-path",
+    "block-verification",
+    "--fast-path",
+    "univer-trees"
+  ],
+  "env": {
+    "INFERNIX_PREFILL_NVFP4_A4_TERMS": "1",
+    "INFERNIX_PREFILL_MOE_MASS_CAP": "0.20",
+    "INFERNIX_DECODE_MOE_MASS_CAP": "0.20",
+    "INFERNIX_DRAFT_EXPERT_PRUNE": "0.12",
+    "INFERNIX_DRAFT_LEAD_EXPERTS": "6",
+    "INFERNIX_DRAFT_EXPERT_BUDGET": "",
+    "INFERNIX_TIERED_LM_HEAD": "1",
+    "INFERNIX_DFLASH_DRAFT_SHORTLIST": "65536",
+    "INFERNIX_MTP_MOE_TOPK": "6",
+    "INFERNIX_MTP_MOE_MASS_CAP": "0.28",
+    "INFERNIX_MTP_DRAFT_SHORTLIST": "65536",
+    "INFERNIX_NEMOCHONK_PREFIX_CACHE_MIB": "16384"
+  },
+  "pool": 2097152,
+  "cells": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      65536,
+      1
+    ],
+    [
+      65536,
+      2
+    ],
+    [
+      65536,
+      4
+    ],
+    [
+      65536,
+      8
+    ],
+    [
+      65536,
+      10
+    ],
+    [
+      128768,
+      1
+    ],
+    [
+      128768,
+      2
+    ],
+    [
+      128768,
+      4
+    ],
+    [
+      128768,
+      8
+    ],
+    [
+      259840,
+      1
+    ],
+    [
+      259840,
+      2
+    ],
+    [
+      259840,
+      4
+    ]
+  ],
+  "blocked": false,
+  "backend": "dflash2",
+  "paths": [
+    "nvfp4-a4-pair",
+    "expert-a4-residual",
+    "fp16-gdn-state",
+    "prompt-pv8",
+    "qsa-blk8-pool",
+    "qsa-hier64-16",
+    "hc-i8-residual",
+    "batched-decode",
+    "block-verification",
+    "univer-trees"
+  ]
+}

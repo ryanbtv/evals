@@ -57,8 +57,8 @@ IFEval instruction-strict scores: 0.873 NVFP4, 0.877 Q6, 0.854 Q4. Truncations a
 - **UD-Q4_K_XL is the weakest.** IFEval is −3.1 pp, with the upper CI bound at 0, and it
   guessed wrong most often on SimpleQA (33).
 
-Full table: [`quality/compare.txt`](quality/compare.txt). Per-item scores are in
-`quality/out/*/scores.json` and `quality/out/*/ifeval_scores.json`. Raw completions stay
+Full table: [`compare.txt`](../../case-studies/gguf-quality/compare.txt). Per-item scores are in
+[`case-studies/gguf-quality/*/scores.json`](../../case-studies/gguf-quality/) and `ifeval_scores.json` there. Raw completions stay
 on the Spark.
 
 ## Speed and tools (this repo's standard harness)
@@ -111,11 +111,12 @@ SimpleQA calibration.
 ```sh
 cd recipes/unsloth_Qwen4-35B-A3B-GGUF/quality
 # data/ is committed (seed 20261205); `python3 qeval.py fetch data` regenerates it
+mkdir -p out/<name>                              # the run.log redirection below needs the dir first
 setsid nohup python3 qeval.py run data out/<name> http://localhost:8000/v1 <served-model> --conc 8 \
   </dev/null >out/<name>/run.log 2>&1 & echo $! > out/<name>/pid
 bash wait.sh out/<name> 36000                     # blocks until DONE / FAILED / DEAD
 python3 qeval.py score data out/<name>; bash ifeval_score.sh out/<name>
-python3 compare.py out/nvfp4 out/<name>
+python3 compare.py ../../../case-studies/gguf-quality/nvfp4 out/<name>
 ```
 
 **Completion detection.** Do not grep logs.

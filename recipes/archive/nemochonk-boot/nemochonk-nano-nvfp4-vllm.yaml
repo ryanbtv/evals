@@ -1,0 +1,69 @@
+# Archived public-safe snapshot - NOT DEPLOYABLE.
+# Observed 2026-12-30 (read-only); historical record only.
+# Role: ExecStart target of sparkrun-workloads.service (observed boot config;
+# the running service is managed outside this repo).
+# Placeholders: <WORK> = NemoChonk work dir; <MODELS> = model store dir.
+# See README.md in this directory.
+recipe_version: "2"
+description: Mistral 5 Nano (NemoChonk 95B-A7B) NVFP4 on Mistral's vLLM fork with sojufx SM121 patches (6da1891), MTP 1.
+model: <MODELS>/NemoChonk-Nano-95B-A7B-Preview-NVFP4
+runtime: vllm-distributed
+container: nemochonk-spark:nvfp4-6da1891
+max_nodes: 1
+executor_config:
+  entrypoint: ""
+  user: "0:0"   # image keeps its prebuilt kernels under /root
+  volumes:
+    - <WORK>/cache:/root/.cache
+    - <WORK>/recipe/state/q2-head-g64-v1.pt:/tuning/q2-head-g64-v1.pt:ro
+    - <WORK>/recipe/state/autotune:/autotune-cache
+defaults:
+  port: 8000
+  host: 0.0.0.0
+  served_model_name: nemochonk-nano-95b
+  gpu_memory_utilization: 0.64   # upstream 0.83; 0.72 ran out of memory beside qwen3-embedding
+  max_model_len: 512000
+  max_num_seqs: 8
+  max_num_batched_tokens: 8192
+env:
+  MAX_JOBS: "2"
+  HOME: /root
+  PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+  NEMO_TRUNK: nvfp4
+  NEMO_FP8_HEAD: "1"
+  NEMO_CALIBRATE: "0"
+  NEMO_B12X_DECODE: "1"
+  NEMO_MOE4: "1"
+  NEMO_KEEP_ROWS: "0"
+  NEMO_MEMORY_CAP: "0.68"
+  NEMO_OVERLAP: "1"
+  NEMO_OVERLAP_PRIORITY: experts
+  NEMO_Q2_HEAD: "1"
+  NEMO_Q2_MARGIN: "10"
+  NEMO_DRAFT_VOCAB: /tuning/draft-vocab-32768.json
+  VLLM_ML5_FAST_GDP_DECODE: "1"
+  VLLM_ML5_GDP_DECODE_FUSE_GATES: "1"
+  VLLM_ML5_GDP_PREFILL_PACK_QK: "1"
+  VLLM_ML5_GDP_FLA_PREFILL_CHECKPOINT: "1"
+  VLLM_ML5_GDP_PREFILL_FUSE: "1"
+  VLLM_ML5_GDP_PREFILL_ZERO_COPY: "1"
+  VLLM_ML5_GDP_PREFILL_CONV_PACK: "1"
+  VLLM_PARSER_DROP_INFO_CACHE: "1"
+  VLLM_ML5_MTP_SLICE_ROWS: "1"
+  VLLM_ML5_MOE_ADAPTIVE_TOPK: "1"
+  VLLM_ML5_MOE_TOPK_MIN: "6"
+  VLLM_ML5_MOE_TOPK_CUM_MASS: "0.90"
+  VLLM_ML5_MOE_ADAPTIVE_EXCLUDE_LAYERS: "0,1,27"
+  VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR: /autotune-cache
+command: |
+  vllm serve {model} --host {host} --port {port} \
+    --served-model-name {served_model_name} \
+    --tokenizer-mode mistral --config-format mistral --load-format mistral \
+    --reasoning-parser mistral --tool-call-parser mistral --enable-auto-tool-choice \
+    --moe-backend flashinfer_cutlass --dtype bfloat16 \
+    --max-num-seqs {max_num_seqs} --max-num-batched-tokens {max_num_batched_tokens} \
+    --max-model-len {max_model_len} --gpu-memory-utilization {gpu_memory_utilization} \
+    --enable-prompt-tokens-details --mm-encoder-attn-backend TORCH_SDPA \
+    --enable-flashinfer-autotune \
+    --override-generation-config '{"temperature":1.0,"top_p":1.0,"min_p":0.005}' \
+    --speculative-config '{"method":"mtp","num_speculative_tokens":1,"draft_sample_method":"probabilistic"}'

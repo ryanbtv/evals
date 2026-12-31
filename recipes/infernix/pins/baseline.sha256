@@ -1,0 +1,4 @@
+719f32f2e2be566e2d953c2945c016988fd0b1b4ddc3663ffadd50faa0275c7e  source.tar.gz
+ac4644a4fc49a92d3a3b8fa2757434de1a6b78493bb0584b0472c8e885eae4c3  ../Infernix-dgx-spark-gb10/build-native/apps/infernix-serve
+f8a5fc03f0c6a25431099e77577ef2b60f597b5acec93cab293210da2765c37b  ../Infernix-dgx-spark-gb10/recipes/qwen4-35b-a3b-fastest.toml
+268d3d57cf9dfe4b5fab90d15f9f0332dcd4863e1982d7cecfeb043b015e2e07  ../bench-four-20261229/strict/sitecustomize.py
